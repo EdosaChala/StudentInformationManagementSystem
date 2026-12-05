@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap');
+
+:root {
+  color-scheme: light;
+  font-family: 'DM Sans', Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #1d2b42;
+  background: #f3f6fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  --sims-primary: #4169e1;
+  --sims-primary-strong: #3156c9;
+  --sims-accent: #08a9c3;
+  --sims-ink: #1d2b42;
+  --sims-muted: #65758b;
+  --sims-canvas: #f3f6fb;
+  --sims-surface: #ffffff;
+  --sims-surface-soft: #f7f9fd;
+  --sims-border: #dce5ef;
+  --sims-shadow: 0 12px 32px rgba(20, 42, 72, .08);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --sims-primary: #83a4ff;
+  --sims-primary-strong: #6c91f2;
+  --sims-accent: #43c4d7;
+  --sims-ink: #e6edf7;
+  --sims-muted: #a3b1c5;
+  --sims-canvas: #0d1728;
+  --sims-surface: #142137;
+  --sims-surface-soft: #192943;
+  --sims-border: #2b3e59;
+  --sims-shadow: 0 12px 32px rgba(0, 0, 0, .2);
+}
+
+* { box-sizing: border-box; }
+html { min-width: 320px; min-height: 100%; background: var(--sims-canvas); }
+body { margin: 0; min-width: 320px; min-height: 100vh; color: var(--sims-ink); background: var(--sims-canvas); }
+#root { min-height: 100vh; display: flex; flex-direction: column; }
+button, input, select, textarea { font: inherit; }
+button { transition: transform .16s ease, background-color .16s ease, border-color .16s ease, box-shadow .16s ease; }
+button:not(:disabled):hover { transform: translateY(-1px); }
+.sims-app :focus-visible { outline: 2px solid var(--sims-accent); outline-offset: 2px; }
+
+/* Authenticated application base. Public Home and Login keep their page-owned themes. */
+.sims-app { color: var(--sims-ink); background: var(--sims-canvas); }
+.sims-content { min-width: 0; color: var(--sims-ink); background: var(--sims-canvas); }
+.sims-content :is(.page-container, .students-page, .freshman-applications-page, .eligibility-page, .faculty-grade-page, .profile-page, .registration-page, .my-course-slips-page, .academic-layout, .dashboard-page, .app-layout, .main-content) { color: var(--sims-ink); }
+.sims-content :is(.content-card, .table-card, .freshman-table-card, .students-table-card, .eligibility-card, .search-card, .stat-card, .profile-card, .form-card, .card, [class*='-card']) { border: 1px solid var(--sims-border); border-radius: 16px; background: var(--sims-surface); color: var(--sims-ink); box-shadow: var(--sims-shadow); }
+.sims-content :is(h1, h2, h3, h4, h5, p, label, th, td, dt, dd, legend, caption) { color: var(--sims-ink); }
+.sims-content :is(small, .muted, [class*='muted'], [class*='subtitle'], [class*='caption'], [class*='description']) { color: var(--sims-muted); }
+.sims-content :is(input, select, textarea) { color: var(--sims-ink); background: var(--sims-surface); border: 1px solid var(--sims-border); border-radius: 10px; }
+.sims-content :is(input, select, textarea)::placeholder { color: #8b99ac; }
+.sims-content :is(input, select, textarea):focus { border-color: var(--sims-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--sims-primary) 16%, transparent); }
+.sims-content table { color: var(--sims-ink); background: var(--sims-surface); border-color: var(--sims-border); }
+.sims-content :is(thead, th) { color: #29446e; background: #edf3fc; border-color: var(--sims-border); }
+.sims-content :is(td, tr, tbody) { border-color: var(--sims-border); }
+.sims-content tbody tr:hover { background: #f1f6fd; }
+.sims-content a { color: var(--sims-primary-strong); }
+.sims-content :is(button, [role='button']) { border-radius: 10px; }
+.sims-content :is(button[class*='primary'], button[class*='submit'], button[class*='save'], button[class*='action']) { border-color: var(--sims-primary); background: linear-gradient(135deg, var(--sims-primary), var(--sims-accent)); color: #fff; font-weight: 700; }
+.sims-content :is(.message, .alert, [class*='success-message']) { border-radius: 10px; }
+
+:root[data-theme='dark'] body,
+:root[data-theme='dark'] #root { color: var(--sims-ink); background: var(--sims-canvas); }
+:root[data-theme='dark'] .sims-app,
+:root[data-theme='dark'] .sims-content { color: var(--sims-ink); background: var(--sims-canvas); }
+:root[data-theme='dark'] .sims-content :is(.content-card, .table-card, .freshman-table-card, .students-table-card, .eligibility-card, .search-card, .stat-card, .profile-card, .form-card, .card, [class*='-card']) { border-color: var(--sims-border); background: var(--sims-surface); color: var(--sims-ink); }
+:root[data-theme='dark'] .sims-content :is(h1, h2, h3, h4, h5, p, label, th, td, dt, dd, legend, caption) { color: var(--sims-ink); }
+:root[data-theme='dark'] .sims-content :is(input, select, textarea) { color: var(--sims-ink); background: var(--sims-surface-soft); border-color: var(--sims-border); }
+:root[data-theme='dark'] .sims-content :is(thead, th) { color: #dce8fb; background: #1b2c46; border-color: var(--sims-border); }
+:root[data-theme='dark'] .sims-content tbody tr:hover { background: #192943; }
+:root[data-theme='dark'] .sims-content a { color: #9bb7ff; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }

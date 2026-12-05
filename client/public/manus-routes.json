@@ -1,0 +1,176 @@
+{
+  "routes": [
+    {
+      "path": "/",
+      "title": "Mekdela Amba University SIMS"
+    },
+    {
+      "path": "/features",
+      "title": "Features"
+    },
+    {
+      "path": "/academic",
+      "title": "Academic"
+    },
+    {
+      "path": "/modules",
+      "title": "Modules"
+    },
+    {
+      "path": "/roles",
+      "title": "Roles"
+    },
+    {
+      "path": "/login",
+      "title": "Sign in"
+    },
+    {
+      "path": "/unauthorized",
+      "title": "Unauthorized"
+    },
+    {
+      "path": "/colleges",
+      "title": "Colleges"
+    },
+    {
+      "path": "/departments",
+      "title": "Departments"
+    },
+    {
+      "path": "/dashboard",
+      "title": "Dashboard"
+    },
+    {
+      "path": "/profile",
+      "title": "Profile"
+    },
+    {
+      "path": "/my-profile",
+      "title": "My profile"
+    },
+    {
+      "path": "/user-profile",
+      "title": "User profile"
+    },
+    {
+      "path": "/freshman-applications",
+      "title": "Freshman applications"
+    },
+    {
+      "path": "/freshman-registration",
+      "title": "Freshman registration"
+    },
+    {
+      "path": "/freshman-eligibility",
+      "title": "Freshman eligibility"
+    },
+    {
+      "path": "/students",
+      "title": "Students"
+    },
+    {
+      "path": "/student-information-storage",
+      "title": "Student Information Storage"
+    },
+    {
+      "path": "/academic-structure",
+      "title": "Academic structure"
+    },
+    {
+      "path": "/student-academic",
+      "title": "Student academic"
+    },
+    {
+      "path": "/courses",
+      "title": "Courses"
+    },
+    {
+      "path": "/department-head/faculty",
+      "title": "Faculty"
+    },
+    {
+      "path": "/department-head/faculty/:id",
+      "title": "Faculty details"
+    },
+    {
+      "path": "/registration",
+      "title": "Registration"
+    },
+    {
+      "path": "/department-course-slip",
+      "title": "Department course slip"
+    },
+    {
+      "path": "/course-slips",
+      "title": "Course slips"
+    },
+    {
+      "path": "/course-slips/:id",
+      "title": "Course slip details"
+    },
+    {
+      "path": "/my-course-slips",
+      "title": "My course slips"
+    },
+    {
+      "path": "/grades",
+      "title": "Grades"
+    },
+    {
+      "path": "/faculty/grades",
+      "title": "Faculty grade entry"
+    },
+    {
+      "path": "/department/grade-review",
+      "title": "Grade review"
+    },
+    {
+      "path": "/grade-governance",
+      "title": "Grade governance"
+    },
+    {
+      "path": "/transcripts",
+      "title": "Transcripts"
+    },
+    {
+      "path": "/academic-terms",
+      "title": "Academic terms"
+    },
+    {
+      "path": "/penalty-registrations",
+      "title": "Penalty registrations"
+    },
+    {
+      "path": "/gpa-records",
+      "title": "GPA records"
+    },
+    {
+      "path": "/graduation",
+      "title": "Graduation"
+    },
+    {
+      "path": "/faculty-department-assignments",
+      "title": "Faculty department assignment"
+    },
+    {
+      "path": "/reports",
+      "title": "Reports"
+    },
+    {
+      "path": "/college/departments",
+      "title": "College departments"
+    },
+    {
+      "path": "/college/department-head-management",
+      "title": "Department head management"
+    },
+    {
+      "path": "/users",
+      "title": "Users"
+    },
+    {
+      "path": "/audit-logs",
+      "title": "Audit logs"
+    }
+  ]
+}

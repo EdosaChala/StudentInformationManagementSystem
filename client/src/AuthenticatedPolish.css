@@ -1,0 +1,784 @@
+/*
+ * SIMS authenticated application polish
+ *
+ * This stylesheet is intentionally scoped to .sims-app. Public Home and Login
+ * pages do not render inside that shell and retain their existing appearance.
+ */
+
+.sims-app {
+  --sims-sidebar-width: 276px;
+  --sims-sidebar-collapsed-width: 76px;
+  --sims-header-height: 72px;
+  --sims-radius-sm: 8px;
+  --sims-radius-md: 12px;
+  --sims-radius-lg: 18px;
+  --sims-shadow-xs: 0 1px 2px rgba(15, 23, 42, .04);
+  --sims-shadow-sm: 0 8px 24px rgba(31, 55, 86, .07);
+  --sims-shadow-md: 0 18px 44px rgba(31, 55, 86, .12);
+  --sims-focus-ring: 0 0 0 4px rgba(65, 105, 225, .16);
+  min-height: 100vh;
+  background: var(--sims-bg) !important;
+  color: var(--sims-text) !important;
+}
+
+.sims-app *,
+.sims-app *::before,
+.sims-app *::after { box-sizing: border-box; }
+
+.sims-app button,
+.sims-app input,
+.sims-app select,
+.sims-app textarea { font: inherit; }
+
+.sims-app .sims-sidebar {
+  width: var(--sims-sidebar-width) !important;
+  background: linear-gradient(180deg, #132b4b 0%, #0c1b31 100%) !important;
+  border-right: 1px solid rgba(172, 201, 235, .14) !important;
+  box-shadow: 12px 0 36px rgba(13, 32, 58, .18) !important;
+}
+
+.sims-app .sims-sidebar.is-collapsed { width: var(--sims-sidebar-collapsed-width) !important; }
+
+.sims-app .sims-brand {
+  height: 82px !important;
+  padding: 0 18px !important;
+  border-bottom: 1px solid rgba(204, 224, 247, .13) !important;
+}
+
+.sims-app .sims-brand-logo {
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px !important;
+  border-radius: 12px !important;
+  background: linear-gradient(135deg, #5b7df2, #19b5c9) !important;
+  box-shadow: 0 8px 22px rgba(50, 124, 221, .32) !important;
+}
+
+.sims-app .sims-brand-info strong { font-size: 15px !important; letter-spacing: .02em !important; }
+.sims-app .sims-brand-info span { color: #9fb4d0 !important; font-size: 9px !important; }
+.sims-app .sims-navigation { padding: 18px 12px !important; }
+.sims-app .sims-nav-group { margin-bottom: 22px !important; }
+.sims-app .sims-nav-group-title {
+  margin: 0 10px 8px !important;
+  color: #91a8c6 !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase !important;
+}
+
+.sims-app .sims-nav-link {
+  min-height: 42px !important;
+  margin: 3px 0 !important;
+  padding: 0 12px !important;
+  border: 1px solid transparent !important;
+  border-radius: 10px !important;
+  color: #cbd9ec !important;
+  gap: 12px !important;
+  font-size: 12px !important;
+  font-weight: 650 !important;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .18s ease !important;
+}
+
+.sims-app .sims-nav-link:hover {
+  transform: translateX(2px) !important;
+  border-color: rgba(155, 193, 244, .16) !important;
+  background: rgba(126, 170, 232, .13) !important;
+  color: #fff !important;
+}
+
+.sims-app .sims-nav-link.active,
+.sims-app .sims-nav-link.is-active {
+  border-color: rgba(126, 165, 255, .22) !important;
+  background: linear-gradient(100deg, rgba(79, 111, 226, .42), rgba(12, 174, 194, .18)) !important;
+  box-shadow: inset 3px 0 #79a4ff, 0 7px 18px rgba(5, 16, 39, .15) !important;
+  color: #fff !important;
+}
+
+.sims-app .sims-nav-icon {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 8px !important;
+  background: rgba(255, 255, 255, .07) !important;
+  color: inherit !important;
+}
+
+.sims-app .sims-main {
+  margin-left: var(--sims-sidebar-width) !important;
+  min-height: 100vh !important;
+  background: var(--sims-bg) !important;
+}
+.sims-app .sims-main.sidebar-small { margin-left: var(--sims-sidebar-collapsed-width) !important; }
+
+.sims-app .sims-header {
+  min-height: var(--sims-header-height) !important;
+  padding: 0 28px !important;
+  border-bottom: 1px solid var(--sims-border) !important;
+  background: rgba(255, 255, 255, .9) !important;
+  box-shadow: 0 1px 0 rgba(31, 55, 86, .04), 0 8px 24px rgba(31, 55, 86, .05) !important;
+  backdrop-filter: blur(16px) !important;
+}
+.sims-app .sims-header-page { padding: 4px 0 !important; }
+.sims-app .sims-breadcrumb { font-size: 11px !important; }
+.sims-app .sims-header-subtitle { font-size: 11px !important; }
+.sims-app .sims-header-user { border-radius: 12px !important; }
+.sims-app .sims-header-user:hover { background: #f5f8fd !important; border-color: var(--sims-border) !important; }
+
+.sims-app .sims-header-search,
+.sims-app .sims-header-icon,
+.sims-app .sims-mobile-menu {
+  min-height: 38px !important;
+  border-radius: 10px !important;
+  background: var(--sims-surface) !important;
+  border-color: var(--sims-border) !important;
+  box-shadow: var(--sims-shadow-xs) !important;
+}
+.sims-app .sims-header-search:hover,
+.sims-app .sims-header-icon:hover,
+.sims-app .sims-mobile-menu:hover {
+  border-color: #9eb7ed !important;
+  background: #f5f8ff !important;
+  color: var(--sims-primary) !important;
+}
+
+.sims-app .sims-content {
+  min-height: calc(100vh - var(--sims-header-height)) !important;
+  padding: 0 30px 30px !important;
+  background: radial-gradient(ellipse at 50% -15%, rgba(65, 105, 225, .08), transparent 48%), var(--sims-bg) !important;
+}
+
+.sims-app .sims-module-overview,
+.sims-app .page-container,
+.sims-app .academic-layout,
+.sims-app .students-page,
+.sims-app .profile-page,
+.sims-app .registration-page,
+.sims-app .my-course-slips-page,
+.sims-app .eligibility-page,
+.sims-app .freshman-applications-page,
+.sims-app .faculty-grade-page,
+.sims-app .dashboard-page {
+  width: min(100%, 1480px) !important;
+  margin-right: auto !important;
+  margin-left: auto !important;
+}
+
+.sims-app .sims-module-overview { padding: 24px 0 22px !important; }
+.sims-app .sims-module-breadcrumb { margin-bottom: 16px !important; color: var(--sims-text-muted) !important; }
+.sims-app .sims-module-breadcrumb button { color: var(--sims-primary) !important; font-weight: 700 !important; }
+.sims-app .sims-module-overview-grid { gap: 16px !important; }
+.sims-app .sims-module-metric { min-height: 126px !important; border-radius: var(--sims-radius-md) !important; box-shadow: var(--sims-shadow-sm) !important; }
+.sims-app .sims-module-metric:hover { transform: translateY(-3px) !important; box-shadow: var(--sims-shadow-md) !important; }
+
+.sims-app .sims-content :is(.page-header, .dashboard-header, .students-header, .registration-header, .my-course-slips-header, .freshman-page-header, .eligibility-page-header, .faculty-grade-header) {
+  margin-bottom: 22px !important;
+  padding: 24px 26px !important;
+  border: 1px solid var(--sims-border) !important;
+  border-radius: var(--sims-radius-lg) !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .98), rgba(247, 250, 253, .96)) !important;
+  box-shadow: var(--sims-shadow-xs) !important;
+}
+
+.sims-app .sims-content :is(h1, h2, h3, h4, h5) { color: var(--sims-text) !important; font-weight: 800 !important; letter-spacing: -.035em !important; }
+.sims-app .sims-content :is([class*="-card"], [class*="-panel"], [class*="-table"], [class*="-section"], .card, .panel, .paper) { border-radius: var(--sims-radius-md) !important; box-shadow: var(--sims-shadow-sm) !important; }
+.sims-app .sims-content :is([class*="-card"], [class*="-panel"], .card, .panel):hover { border-color: #c5d3ee !important; }
+
+.sims-app .sims-content :is(input, select, textarea) {
+  min-height: 42px !important;
+  border: 1px solid var(--sims-border) !important;
+  border-radius: var(--sims-radius-sm) !important;
+  background: var(--sims-surface) !important;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, .025) !important;
+  transition: border-color .16s ease, box-shadow .16s ease, background-color .16s ease !important;
+}
+.sims-app .sims-content :is(input, select, textarea):hover { border-color: #b6c8e7 !important; }
+.sims-app .sims-content :is(input, select, textarea):focus { border-color: var(--sims-primary) !important; box-shadow: var(--sims-focus-ring) !important; outline: none !important; }
+.sims-app .sims-content :is(input, select, textarea)::placeholder { color: #9aa9bd !important; }
+
+.sims-app .sims-content :is(button, [role="button"]) { border-radius: var(--sims-radius-sm) !important; font-weight: 700 !important; }
+.sims-app .sims-content :is(button, [role="button"]):disabled { cursor: not-allowed !important; opacity: .58 !important; transform: none !important; }
+.sims-app .sims-content :is(button[class*="primary"], button[class*="submit"], button[class*="save"], button[class*="action"], .primary-button, .sims-primary-button) {
+  min-height: 40px !important;
+  border: 0 !important;
+  background: linear-gradient(135deg, var(--sims-primary), var(--sims-accent)) !important;
+  box-shadow: 0 8px 18px rgba(65, 105, 225, .2) !important;
+  color: #fff !important;
+}
+.sims-app .sims-content :is(button[class*="primary"], button[class*="submit"], button[class*="save"], button[class*="action"], .primary-button, .sims-primary-button):hover { box-shadow: 0 11px 24px rgba(65, 105, 225, .28) !important; }
+
+.sims-app .sims-content table { overflow: hidden; border: 1px solid var(--sims-border); border-radius: var(--sims-radius-md); }
+.sims-app .sims-content :is(thead th, th) { padding: 13px 15px !important; background: #f4f7fc !important; color: #48617e !important; font-size: 11px !important; font-weight: 800 !important; letter-spacing: .07em !important; text-transform: uppercase !important; }
+.sims-app .sims-content :is(tbody td, td) { padding: 14px 15px !important; border-bottom-color: #edf1f6 !important; }
+.sims-app .sims-content tbody tr { transition: background-color .15s ease !important; }
+.sims-app .sims-content tbody tr:hover { background: #f7faff !important; }
+
+.sims-app .sims-user-dropdown,
+.sims-app .sims-command { border: 1px solid var(--sims-border) !important; border-radius: var(--sims-radius-md) !important; box-shadow: var(--sims-shadow-md) !important; }
+.sims-app .sims-footer { min-height: 54px !important; padding: 0 30px !important; border-top: 1px solid var(--sims-border) !important; background: rgba(255, 255, 255, .72) !important; color: var(--sims-text-muted) !important; }
+
+:root[data-theme="dark"] .sims-app .sims-header,
+:root[data-theme="dark"] .sims-app .sims-footer { background: rgba(20, 33, 55, .9) !important; }
+:root[data-theme="dark"] .sims-app .sims-content :is(.page-header, .dashboard-header, .students-header, .registration-header, .my-course-slips-header, .freshman-page-header, .eligibility-page-header, .faculty-grade-header) { background: linear-gradient(135deg, rgba(20, 33, 55, .98), rgba(25, 41, 67, .96)) !important; }
+:root[data-theme="dark"] .sims-app .sims-content :is(thead th, th) { background: #1b2c46 !important; color: #c8d8ee !important; }
+:root[data-theme="dark"] .sims-app .sims-content tbody tr:hover { background: #192943 !important; }
+
+@media (max-width: 960px) {
+  .sims-app .sims-content { padding: 0 20px 24px !important; }
+  .sims-app .sims-header { padding: 0 20px !important; }
+  .sims-app .sims-sidebar { width: var(--sims-sidebar-width) !important; }
+  .sims-app .sims-main,
+  .sims-app .sims-main.sidebar-small { margin-left: 0 !important; }
+}
+
+@media (max-width: 620px) {
+  .sims-app .sims-content { padding: 0 14px 20px !important; }
+  .sims-app .sims-header { min-height: 62px !important; padding: 0 12px !important; }
+  .sims-app .sims-module-overview { padding: 14px 0 16px !important; }
+  .sims-app .sims-module-overview-grid { gap: 10px !important; }
+  .sims-app .sims-module-metric { min-height: 106px !important; padding: 13px 11px !important; }
+  .sims-app .sims-content :is(.page-header, .dashboard-header, .students-header, .registration-header, .my-course-slips-header, .freshman-page-header, .eligibility-page-header, .faculty-grade-header) { margin-bottom: 16px !important; padding: 18px !important; border-radius: 14px !important; }
+  .sims-app .sims-footer { min-height: auto !important; flex-direction: column !important; align-items: flex-start !important; gap: 4px !important; padding: 14px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sims-app *, .sims-app *::before, .sims-app *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* Shared role-aware sidebar: refined navigation and account profile panel. */
+.sims-app .sims-sidebar {
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(54, 111, 179, .24), transparent 34%),
+    linear-gradient(180deg, #132b49 0%, #0c1d34 54%, #091629 100%) !important;
+  border-right: 1px solid rgba(184, 208, 237, .15) !important;
+  box-shadow: 14px 0 38px rgba(8, 24, 46, .2) !important;
+}
+
+.sims-app .sims-brand {
+  min-height: 82px !important;
+  border-bottom-color: rgba(196, 218, 244, .14) !important;
+}
+
+.sims-app .sims-brand-logo {
+  border: 1px solid rgba(255, 255, 255, .2) !important;
+  background: linear-gradient(140deg, #5579ea 0%, #277fb8 58%, #20a7b2 100%) !important;
+  box-shadow: 0 9px 24px rgba(44, 124, 197, .3), inset 0 1px 0 rgba(255, 255, 255, .2) !important;
+}
+
+.sims-app .sims-brand-logo:hover {
+  filter: brightness(1.08);
+}
+
+.sims-app .sims-brand-info strong {
+  color: #f5f8ff !important;
+  letter-spacing: .08em !important;
+}
+
+.sims-app .sims-brand-info span {
+  color: #a8bbd5 !important;
+  line-height: 1.45 !important;
+}
+
+.sims-app .sims-collapse-button,
+.sims-app .sims-sidebar-search {
+  border-color: rgba(190, 213, 240, .16) !important;
+  background: rgba(255, 255, 255, .055) !important;
+  color: #b8c9df !important;
+}
+
+.sims-app .sims-collapse-button:hover,
+.sims-app .sims-sidebar-search:hover {
+  border-color: rgba(135, 177, 244, .4) !important;
+  background: rgba(113, 157, 226, .14) !important;
+  color: #fff !important;
+}
+
+.sims-app .sims-sidebar-search {
+  min-height: 42px !important;
+  border-radius: 11px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .035) !important;
+}
+
+.sims-app .sims-sidebar-search kbd {
+  border-color: rgba(190, 213, 240, .18) !important;
+  border-radius: 5px !important;
+  background: rgba(3, 13, 27, .22) !important;
+  color: #a4b8d2 !important;
+}
+
+.sims-app .sims-navigation {
+  scrollbar-color: rgba(159, 185, 218, .3) transparent !important;
+}
+
+.sims-app .sims-navigation::-webkit-scrollbar-thumb {
+  background: rgba(159, 185, 218, .3) !important;
+}
+
+.sims-app .sims-nav-group-title {
+  color: #92a9c7 !important;
+  font-size: 9px !important;
+  letter-spacing: .14em !important;
+}
+
+.sims-app .sims-nav-link {
+  min-height: 43px !important;
+  border-radius: 11px !important;
+  color: #c7d5e8 !important;
+  font-weight: 560 !important;
+}
+
+.sims-app .sims-nav-link:hover {
+  border-color: rgba(152, 186, 234, .17) !important;
+  background: rgba(137, 174, 229, .12) !important;
+  color: #fff !important;
+}
+
+.sims-app .sims-nav-link:focus-visible,
+.sims-app .sims-favorite:focus-visible,
+.sims-app .sims-sidebar button:focus-visible {
+  outline: 2px solid #87c9f1 !important;
+  outline-offset: 2px !important;
+}
+
+.sims-app .sims-nav-link.active,
+.sims-app .sims-nav-link.is-active {
+  border-color: rgba(128, 171, 255, .26) !important;
+  background: linear-gradient(105deg, rgba(83, 116, 225, .42), rgba(18, 157, 180, .2)) !important;
+  box-shadow: inset 3px 0 #76a3ff, 0 7px 18px rgba(3, 14, 32, .14) !important;
+  color: #fff !important;
+}
+
+.sims-app .sims-nav-icon {
+  border: 1px solid rgba(212, 228, 248, .07) !important;
+  background: rgba(255, 255, 255, .065) !important;
+  color: #c8d9ee !important;
+}
+
+.sims-app .sims-nav-link.active .sims-nav-icon,
+.sims-app .sims-nav-link.is-active .sims-nav-icon {
+  border-color: rgba(255, 255, 255, .12) !important;
+  background: rgba(255, 255, 255, .13) !important;
+  color: #fff !important;
+}
+
+/* The first navigation group contains My Profile for every account role. */
+.sims-app .sims-navigation > .sims-nav-group:first-child {
+  margin: 3px 2px 18px !important;
+  padding: 8px !important;
+  border: 1px solid rgba(151, 190, 235, .15) !important;
+  border-radius: 14px !important;
+  background: linear-gradient(135deg, rgba(111, 151, 221, .11), rgba(255, 255, 255, .025)) !important;
+}
+
+.sims-app .sims-navigation > .sims-nav-group:first-child .sims-nav-group-title {
+  margin: 0 8px 6px !important;
+  color: #a7c7e7 !important;
+}
+
+.sims-app .sims-navigation > .sims-nav-group:first-child .sims-nav-link {
+  min-height: 44px !important;
+  border-color: rgba(170, 202, 239, .1) !important;
+  background: rgba(255, 255, 255, .045) !important;
+  color: #e5effb !important;
+}
+
+.sims-app .sims-navigation > .sims-nav-group:first-child .sims-nav-link:hover,
+.sims-app .sims-navigation > .sims-nav-group:first-child .sims-nav-link.active,
+.sims-app .sims-navigation > .sims-nav-group:first-child .sims-nav-link.is-active {
+  border-color: rgba(133, 182, 248, .3) !important;
+  background: linear-gradient(105deg, rgba(81, 121, 222, .32), rgba(20, 159, 174, .16)) !important;
+}
+
+.sims-app .sims-favorite {
+  color: #a8bad1 !important;
+}
+
+.sims-app .sims-favorite:hover,
+.sims-app .sims-favorite.active {
+  color: #f6c96d !important;
+  background: rgba(246, 201, 109, .12) !important;
+}
+
+.sims-app .sims-sidebar-footer {
+  padding: 13px 12px 14px !important;
+  border-top-color: rgba(196, 218, 244, .14) !important;
+  background: linear-gradient(180deg, rgba(8, 23, 42, .42), rgba(6, 17, 32, .78)) !important;
+}
+
+.sims-app .sims-sidebar-user {
+  min-height: 56px !important;
+  gap: 11px !important;
+  padding: 9px !important;
+  border: 1px solid rgba(170, 199, 233, .12) !important;
+  border-radius: 13px !important;
+  background: rgba(255, 255, 255, .055) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .035) !important;
+}
+
+.sims-app .sims-avatar {
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  border: 1px solid rgba(255, 255, 255, .23) !important;
+  border-radius: 12px !important;
+  background: linear-gradient(145deg, #6485e8, #258aab) !important;
+  box-shadow: 0 5px 13px rgba(2, 13, 30, .2) !important;
+  color: #fff !important;
+}
+
+.sims-app .sims-sidebar-user-info strong {
+  color: #f3f7ff !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+}
+
+.sims-app .sims-sidebar-user-info span {
+  margin-top: 4px !important;
+  color: #a7bdd8 !important;
+  font-size: 9px !important;
+  letter-spacing: .025em !important;
+}
+
+.sims-app .sims-sidebar-logout {
+  min-height: 38px !important;
+  margin-top: 8px !important;
+  border-color: rgba(190, 213, 240, .15) !important;
+  border-radius: 10px !important;
+  background: rgba(255, 255, 255, .035) !important;
+  color: #bac9dc !important;
+  font-weight: 650 !important;
+}
+
+.sims-app .sims-sidebar-logout:hover {
+  border-color: rgba(248, 133, 145, .26) !important;
+  background: rgba(190, 60, 77, .13) !important;
+  color: #ffd9dd !important;
+}
+
+@media (max-width: 900px) {
+  .sims-app .sims-sidebar {
+    box-shadow: 18px 0 50px rgba(2, 12, 28, .34) !important;
+  }
+}
+
+/* Prominent signed-in profile card at the bottom of every role's sidebar. */
+.sims-app .sims-sidebar-footer {
+  padding: 14px 13px 16px !important;
+  border-top: 1px solid rgba(185, 211, 241, .16) !important;
+  background: linear-gradient(180deg, rgba(10, 27, 49, .76), rgba(7, 19, 36, .98)) !important;
+}
+
+.sims-app .sims-sidebar-footer::before {
+  display: block;
+  margin: 0 3px 10px;
+  color: #9bb3d0;
+  content: "SIGNED-IN PROFILE";
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .15em;
+}
+
+.sims-app .sims-sidebar-user {
+  position: relative !important;
+  min-height: 76px !important;
+  gap: 12px !important;
+  overflow: hidden !important;
+  padding: 13px 12px !important;
+  border: 1px solid rgba(164, 199, 240, .24) !important;
+  border-radius: 16px !important;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(61, 139, 205, .22), transparent 43%),
+    linear-gradient(135deg, rgba(34, 60, 94, .98), rgba(17, 39, 67, .98)) !important;
+  box-shadow: 0 10px 24px rgba(2, 12, 28, .25), inset 0 1px 0 rgba(255, 255, 255, .08) !important;
+}
+
+.sims-app .sims-sidebar-user::before {
+  position: absolute;
+  top: 0;
+  right: 14px;
+  left: 14px;
+  height: 2px;
+  background: linear-gradient(90deg, #72a3ff, #53d2d2 58%, rgba(83, 210, 210, 0));
+  content: "";
+}
+
+.sims-app .sims-sidebar-user::after {
+  position: absolute;
+  top: -33px;
+  right: -27px;
+  width: 90px;
+  height: 90px;
+  border: 1px solid rgba(176, 214, 255, .1);
+  border-radius: 50%;
+  box-shadow: 0 0 0 12px rgba(176, 214, 255, .025), 0 0 0 25px rgba(176, 214, 255, .02);
+  content: "";
+  pointer-events: none;
+}
+
+.sims-app .sims-avatar {
+  z-index: 1 !important;
+  width: 46px !important;
+  height: 46px !important;
+  min-width: 46px !important;
+  border: 2px solid rgba(191, 226, 255, .78) !important;
+  border-radius: 50% !important;
+  background: linear-gradient(145deg, #6c8df0, #23a1b5) !important;
+  box-shadow: 0 0 0 3px rgba(117, 170, 238, .15), 0 5px 13px rgba(1, 12, 28, .3) !important;
+  color: #fff !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+}
+
+.sims-app .sims-sidebar-user-info {
+  z-index: 1 !important;
+  gap: 0 !important;
+}
+
+.sims-app .sims-sidebar-user-info strong {
+  max-width: 100% !important;
+  color: #f7faff !important;
+  font-size: 12px !important;
+  font-weight: 750 !important;
+  letter-spacing: -.01em !important;
+}
+
+.sims-app .sims-sidebar-user-info span {
+  display: inline-flex !important;
+  align-items: center !important;
+  align-self: flex-start !important;
+  gap: 6px !important;
+  max-width: 100% !important;
+  min-height: 21px !important;
+  margin-top: 7px !important;
+  padding: 2px 8px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(119, 205, 218, .24) !important;
+  border-radius: 999px !important;
+  background: rgba(20, 137, 157, .15) !important;
+  color: #b8e9ed !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  letter-spacing: .035em !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.sims-app .sims-sidebar-user-info span::before {
+  width: 5px;
+  height: 5px;
+  flex: 0 0 5px;
+  border-radius: 50%;
+  background: #65d1ce;
+  box-shadow: 0 0 8px rgba(101, 209, 206, .55);
+  content: "";
+}
+
+.sims-app .sims-sidebar-logout {
+  min-height: 39px !important;
+  margin-top: 10px !important;
+  border-color: rgba(177, 202, 232, .17) !important;
+  border-radius: 11px !important;
+  background: rgba(255, 255, 255, .045) !important;
+  color: #c2d0e2 !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  transition: color .18s ease, border-color .18s ease, background .18s ease, transform .18s ease !important;
+}
+
+.sims-app .sims-sidebar-logout:hover {
+  transform: translateY(-1px) !important;
+  border-color: rgba(255, 145, 157, .32) !important;
+  background: rgba(174, 52, 71, .17) !important;
+  color: #ffe1e4 !important;
+}
+
+.sims-app .sims-sidebar.is-collapsed .sims-sidebar-footer::before {
+  display: none;
+}
+
+@media (max-width: 620px) {
+  .sims-app .sims-sidebar-footer {
+    padding: 13px 12px 15px !important;
+  }
+
+  .sims-app .sims-sidebar-user {
+    min-height: 72px !important;
+  }
+}
+
+/* Cohesive authenticated card system: calm university blue, clear hierarchy, deliberate accents. */
+.sims-app {
+  --sims-card-bg: #f2f6fb;
+  --sims-card-bg-raised: #f8faff;
+  --sims-card-border: #d4dfec;
+  --sims-card-accent: #315f8b;
+  --sims-card-ink: #1d2b42;
+  --sims-card-muted: #60738a;
+  --sims-card-shadow: 0 2px 5px rgba(24, 49, 78, .045), 0 8px 22px rgba(24, 49, 78, .055);
+  --sims-card-shadow-hover: 0 10px 26px rgba(24, 49, 78, .10);
+}
+
+/* Only style card shells. Keep alerts and status-specific cards in their own palette. */
+.sims-app .sims-main .sims-content :is(
+  [class$="-card"], [class*="-card "], .card, .paper,
+  [class$="-panel"], [class*="-panel "], .panel
+):not(
+  [class*="error"], [class*="success"], [class*="warning"],
+  [class*="danger"], [class*="pending"], [class*="approved"],
+  [class*="rejected"], [class*="status"], [class*="loading"]
+) {
+  border: 1px solid var(--sims-card-border) !important;
+  border-top: 3px solid var(--sims-card-accent) !important;
+  border-radius: 14px !important;
+  background: linear-gradient(145deg, var(--sims-card-bg-raised), var(--sims-card-bg)) !important;
+  box-shadow: var(--sims-card-shadow) !important;
+  color: var(--sims-card-ink) !important;
+  transition: border-color .18s ease, box-shadow .18s ease !important;
+}
+
+.sims-app .sims-main .sims-content :is(
+  [class$="-card"], [class*="-card "], .card, .paper,
+  [class$="-panel"], [class*="-panel "], .panel
+):not(
+  [class*="error"], [class*="success"], [class*="warning"],
+  [class*="danger"], [class*="pending"], [class*="approved"],
+  [class*="rejected"], [class*="status"], [class*="loading"]
+):hover {
+  border-color: #b8c9dc !important;
+  box-shadow: var(--sims-card-shadow-hover) !important;
+}
+
+/* Section headings inside cards use a pale branded surface, never a competing color. */
+.sims-app .sims-main .sims-content :is(
+  [class$="-card-header"], [class*="-card-header "],
+  [class$="-panel-header"], [class*="-panel-header "],
+  [class$="-panel-heading"], [class*="-panel-heading "]
+) {
+  border-color: #dce6f0 !important;
+  background: #e9f0f8 !important;
+}
+
+/* Dashboards: intentional, muted category accents on metric cards only. */
+.sims-app .sims-main .sims-content .admin-dashboard-view .admin-metric-card,
+.sims-app .sims-main .sims-content .stat-card {
+  --metric-accent: #315f8b;
+  border-color: #cfdae7 !important;
+  border-top: 3px solid var(--metric-accent) !important;
+  background: linear-gradient(145deg, #f7faff, #eaf1f9) !important;
+  color: #1d2b42 !important;
+}
+
+.sims-app .sims-main .sims-content .admin-metric-card.violet,
+.sims-app .sims-main .sims-content .stat-card.purple {
+  --metric-accent: #685b9a;
+  background: linear-gradient(145deg, #faf9fd, #efedf7) !important;
+}
+
+.sims-app .sims-main .sims-content .admin-metric-card.blue,
+.sims-app .sims-main .sims-content .stat-card.blue {
+  --metric-accent: #356b9e;
+  background: linear-gradient(145deg, #f7faff, #e7f0f9) !important;
+}
+
+.sims-app .sims-main .sims-content .admin-metric-card.amber,
+.sims-app .sims-main .sims-content .stat-card.orange {
+  --metric-accent: #9a7130;
+  background: linear-gradient(145deg, #fcfaf5, #f4eddf) !important;
+}
+
+.sims-app .sims-main .sims-content .admin-metric-card.rose,
+.sims-app .sims-main .sims-content .stat-card.red {
+  --metric-accent: #9c5661;
+  background: linear-gradient(145deg, #fcf8f9, #f4e9eb) !important;
+}
+
+.sims-app .sims-main .sims-content .stat-card.green {
+  --metric-accent: #28746c;
+  background: linear-gradient(145deg, #f6fbf9, #e6f2ef) !important;
+}
+
+.sims-app .sims-main .sims-content .admin-metric-top,
+.sims-app .sims-main .sims-content .admin-metric-bottom { color: #5c6f85 !important; }
+.sims-app .sims-main .sims-content .admin-metric-value,
+.sims-app .sims-main .sims-content .admin-metric-bottom > span strong { color: #1d2b42 !important; }
+.sims-app .sims-main .sims-content .admin-metric-icon {
+  border: 1px solid color-mix(in srgb, var(--metric-accent) 20%, white) !important;
+  background: color-mix(in srgb, var(--metric-accent) 9%, white) !important;
+  color: var(--metric-accent) !important;
+}
+.sims-app .sims-main .sims-content .admin-metric-card .admin-sparkline polyline {
+  stroke: var(--metric-accent) !important;
+}
+.sims-app .sims-main .sims-content .stat-card .stat-value,
+.sims-app .sims-main .sims-content .stat-card .value { color: #1d2b42 !important; }
+
+:root[data-theme="dark"] .sims-app {
+  --sims-card-bg: #18283d;
+  --sims-card-bg-raised: #1d3048;
+  --sims-card-border: #334a64;
+  --sims-card-accent: #82a8d1;
+  --sims-card-ink: #e5edf7;
+  --sims-card-muted: #a8b8cb;
+  --sims-card-shadow: 0 2px 5px rgba(0, 0, 0, .12), 0 8px 22px rgba(0, 0, 0, .16);
+  --sims-card-shadow-hover: 0 10px 26px rgba(0, 0, 0, .25);
+}
+
+:root[data-theme="dark"] .sims-app .sims-main .sims-content :is(
+  [class$="-card-header"], [class*="-card-header "],
+  [class$="-panel-header"], [class*="-panel-header "],
+  [class$="-panel-heading"], [class*="-panel-heading "]
+) {
+  border-color: #334a64 !important;
+  background: #20344d !important;
+}
+
+:root[data-theme="dark"] .sims-app .sims-main .sims-content .admin-metric-card,
+:root[data-theme="dark"] .sims-app .sims-main .sims-content .stat-card {
+  border-color: #3a506b !important;
+  background: linear-gradient(145deg, #1d3048, #18283d) !important;
+  color: #e5edf7 !important;
+}
+:root[data-theme="dark"] .sims-app .sims-main .sims-content .admin-metric-top,
+:root[data-theme="dark"] .sims-app .sims-main .sims-content .admin-metric-bottom { color: #acbdd1 !important; }
+:root[data-theme="dark"] .sims-app .sims-main .sims-content .admin-metric-value,
+:root[data-theme="dark"] .sims-app .sims-main .sims-content .admin-metric-bottom > span strong,
+:root[data-theme="dark"] .sims-app .sims-main .sims-content .stat-card .stat-value,
+:root[data-theme="dark"] .sims-app .sims-main .sims-content .stat-card .value { color: #f0f5fb !important; }
+:root[data-theme="dark"] .sims-app .sims-main .sims-content .admin-metric-icon {
+  border-color: color-mix(in srgb, var(--metric-accent) 40%, #1d3048) !important;
+  background: color-mix(in srgb, var(--metric-accent) 20%, #1d3048) !important;
+  color: color-mix(in srgb, var(--metric-accent) 75%, white) !important;
+}
+
+
+/* Production card surfaces: consistent, accessible neutral surfaces across every module. */
+.sims-app .sims-main .sims-content :is(
+  [class*="card" i], [class*="panel" i], .paper, [class*="MuiPaper-root"]
+):not(
+  [class*="header" i], [class*="error" i], [class*="success" i], [class*="warning" i],
+  [class*="danger" i], [class*="pending" i], [class*="approved" i],
+  [class*="rejected" i], [class*="status" i], [class*="loading" i], [class*="alert" i]
+) {
+  border-color: var(--sims-card-border) !important;
+  border-top-color: var(--sims-card-accent) !important;
+  background: linear-gradient(145deg, var(--sims-card-bg-raised), var(--sims-card-bg)) !important;
+  color: var(--sims-card-ink) !important;
+  box-shadow: var(--sims-card-shadow) !important;
+}
+
+/* Metric cards use the same dependable surface; keep their identity in the accent only. */
+.sims-app .sims-main .sims-content :is(.admin-metric-card, .stat-card) {
+  background: linear-gradient(145deg, var(--sims-card-bg-raised), var(--sims-card-bg)) !important;
+  color: var(--sims-card-ink) !important;
+}
+
+:root[data-theme="dark"] .sims-app .sims-main .sims-content :is(
+  [class*="card" i], [class*="panel" i], .paper, [class*="MuiPaper-root"]
+):not(
+  [class*="header" i], [class*="error" i], [class*="success" i], [class*="warning" i],
+  [class*="danger" i], [class*="pending" i], [class*="approved" i],
+  [class*="rejected" i], [class*="status" i], [class*="loading" i], [class*="alert" i]
+) {
+  border-color: var(--sims-card-border) !important;
+  background: linear-gradient(145deg, var(--sims-card-bg-raised), var(--sims-card-bg)) !important;
+  color: var(--sims-card-ink) !important;
+}

@@ -1,0 +1,6021 @@
+/* =========================================================
+   SIMS — MODERN LANDING PAGE
+   Mekdela Amba University
+   Smart / Responsive / Production Ready
+========================================================= */
+
+/* =========================================================
+   DESIGN TOKENS
+========================================================= */
+
+:root {
+  /* Brand */
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --primary-light: #eff6ff;
+  --primary-soft: #dbeafe;
+
+  /* Accent */
+  --sky: #0ea5e9;
+  --green: #16a34a;
+  --purple: #7c3aed;
+  --orange: #ea580c;
+  --red: #dc2626;
+
+  /* Text */
+  --navy: #07111f;
+  --navy-light: #0f172a;
+  --slate: #334155;
+  --muted: #64748b;
+  --muted-light: #94a3b8;
+
+  /* Surfaces */
+  --white: #ffffff;
+  --surface: #f8fafc;
+  --surface-dark: #f1f5f9;
+  --surface-blue: #f5f9ff;
+
+  /* Borders */
+  --border: #e2e8f0;
+  --border-soft: rgba(148, 163, 184, 0.16);
+  --border-blue: rgba(37, 99, 235, 0.16);
+
+  /* Layout */
+  --container: 1240px;
+  --nav-height: 78px;
+
+  /* Radius */
+  --radius-xs: 8px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-2xl: 30px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-xs: 0 3px 12px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 10px 30px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 20px 50px rgba(15, 23, 42, 0.09);
+  --shadow-lg: 0 30px 75px rgba(15, 23, 42, 0.14);
+  --shadow-xl: 0 40px 100px rgba(15, 23, 42, 0.19);
+
+  /* Motion */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 180ms var(--ease);
+  --transition: 280ms var(--ease);
+  --transition-slow: 500ms var(--ease-out);
+}
+
+/* =========================================================
+   GLOBAL RESET
+========================================================= */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-height);
+}
+
+body {
+  margin: 0;
+  background: var(--white);
+}
+
+.sims-home {
+  min-height: 100vh;
+  overflow-x: hidden;
+
+  color: var(--navy);
+  background: var(--white);
+
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.sims-home *,
+.sims-home *::before,
+.sims-home *::after {
+  box-sizing: border-box;
+}
+
+.sims-home img {
+  max-width: 100%;
+}
+
+.sims-home button,
+.sims-home input,
+.sims-home textarea,
+.sims-home select {
+  font: inherit;
+}
+
+.sims-home button {
+  cursor: pointer;
+}
+
+.sims-home button:disabled {
+  cursor: not-allowed;
+}
+
+.sims-home a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.sims-home button:focus-visible,
+.sims-home a:focus-visible,
+.sims-home input:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.25);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   CONTAINER
+========================================================= */
+
+.sims-container {
+  width: min(var(--container), calc(100% - 48px));
+  margin-inline: auto;
+}
+
+/* =========================================================
+   SCROLL PROGRESS
+========================================================= */
+
+.sims-scroll-progress {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 10000;
+
+  width: 0;
+  height: 3px;
+
+  background: linear-gradient(
+    90deg,
+    #3b82f6,
+    #2563eb 55%,
+    #0ea5e9
+  );
+
+  box-shadow: 0 0 12px rgba(37, 99, 235, 0.55);
+
+  pointer-events: none;
+  transition: width 120ms linear;
+}
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.sims-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+
+  border-bottom: 1px solid rgba(226, 232, 240, 0.65);
+
+  background: rgba(255, 255, 255, 0.78);
+
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.sims-navbar.is-scrolled {
+  border-color: rgba(226, 232, 240, 0.9);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+.sims-navbar-inner {
+  min-height: var(--nav-height);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 24px;
+}
+
+/* =========================================================
+   BRAND
+========================================================= */
+
+.sims-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  border: 0;
+  padding: 0;
+
+  color: inherit;
+  background: transparent;
+
+  text-align: left;
+}
+
+.sims-brand-logo {
+  position: relative;
+
+  width: 46px;
+  height: 46px;
+
+  display: grid;
+  place-items: center;
+
+  overflow: hidden;
+
+  border-radius: 14px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #3b82f6,
+      #2563eb 55%,
+      #1d4ed8
+    );
+
+  box-shadow: 0 9px 23px rgba(37, 99, 235, 0.25);
+
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+.sims-brand-logo::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.32),
+      transparent 52%
+    );
+}
+
+.sims-brand-logo span {
+  position: relative;
+  z-index: 2;
+
+  width: 27px;
+  height: 27px;
+
+  display: grid;
+  place-items: center;
+
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  border-radius: 8px;
+
+  color: white;
+
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.sims-brand:hover .sims-brand-logo {
+  transform: translateY(-2px) rotate(-3deg);
+  box-shadow: 0 14px 30px rgba(37, 99, 235, 0.32);
+}
+
+.sims-brand-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sims-brand-info strong {
+  color: var(--navy);
+
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: -0.4px;
+}
+
+.sims-brand-info small {
+  color: var(--muted);
+
+  font-size: 9px;
+  font-weight: 600;
+}
+
+/* =========================================================
+   DESKTOP NAVIGATION
+========================================================= */
+
+.sims-nav {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.sims-nav button {
+  position: relative;
+
+  border: 0;
+  padding: 10px 12px;
+
+  border-radius: 9px;
+
+  color: var(--slate);
+  background: transparent;
+
+  font-size: 11px;
+  font-weight: 650;
+
+  transition:
+    color var(--transition),
+    background var(--transition),
+    transform var(--transition);
+}
+
+.sims-nav button:hover {
+  color: var(--primary);
+  background: rgba(37, 99, 235, 0.07);
+}
+
+.sims-nav button.is-active {
+  color: var(--primary);
+  background: rgba(37, 99, 235, 0.09);
+}
+
+.sims-nav button.is-active::after {
+  content: "";
+
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+
+  width: 14px;
+  height: 2px;
+
+  border-radius: 2px;
+
+  background: var(--primary);
+
+  transform: translateX(-50%);
+}
+
+.sims-nav .sims-login-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-left: 8px;
+  padding: 11px 20px;
+
+  color: white;
+
+  background:
+    linear-gradient(
+      135deg,
+      #3b82f6,
+      #2563eb
+    );
+
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+}
+
+.sims-nav .sims-login-button:hover {
+  color: white;
+
+  background:
+    linear-gradient(
+      135deg,
+      #2563eb,
+      #1d4ed8
+    );
+
+  transform: translateY(-1px);
+}
+
+.sims-nav .sims-login-button.is-active::after {
+  display: none;
+}
+
+/* =========================================================
+   ARROW ANIMATION
+========================================================= */
+
+.btn-arrow {
+  display: inline-block;
+
+  font-size: 15px;
+
+  transition: transform var(--transition);
+}
+
+.sims-primary-button:hover .btn-arrow,
+.sims-outline-button:hover .btn-arrow,
+.dark-button:hover .btn-arrow,
+.cta-login-button:hover .btn-arrow,
+.sims-login-button:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+/* =========================================================
+   MOBILE MENU TOGGLE
+========================================================= */
+
+.sims-menu-toggle {
+  display: none;
+
+  width: 42px;
+  height: 42px;
+
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+
+  border: 1px solid var(--border);
+  border-radius: 11px;
+
+  background: white;
+
+  transition:
+    border-color var(--transition),
+    background var(--transition),
+    box-shadow var(--transition);
+}
+
+.sims-menu-toggle:hover {
+  border-color: var(--primary-soft);
+  background: var(--primary-light);
+  box-shadow: var(--shadow-xs);
+}
+
+.sims-menu-toggle span {
+  display: block;
+
+  width: 18px;
+  height: 2px;
+
+  border-radius: 2px;
+
+  background: var(--navy);
+
+  transition:
+    transform var(--transition),
+    opacity var(--transition);
+}
+
+.sims-menu-toggle.is-open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.sims-menu-toggle.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.sims-menu-toggle.is-open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* =========================================================
+   MOBILE DRAWER
+========================================================= */
+
+.sims-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9997;
+
+  background: rgba(7, 17, 31, 0.52);
+
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition:
+    opacity var(--transition),
+    visibility var(--transition);
+}
+
+.sims-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.sims-mobile-panel {
+  position: fixed;
+
+  top: 0;
+  right: 0;
+  bottom: 0;
+
+  z-index: 9998;
+
+  width: min(360px, 88vw);
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 22px;
+
+  overflow-y: auto;
+
+  background: white;
+
+  box-shadow: -30px 0 60px rgba(15, 23, 42, 0.16);
+
+  transform: translateX(105%);
+
+  transition:
+    transform 380ms var(--ease);
+}
+
+.sims-mobile-panel.is-open {
+  transform: translateX(0);
+}
+
+.mobile-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding-bottom: 18px;
+  margin-bottom: 8px;
+
+  border-bottom: 1px solid var(--border);
+}
+
+.mobile-panel-title {
+  color: var(--navy);
+
+  font-size: 13px;
+  font-weight: 850;
+}
+
+.mobile-panel-close {
+  width: 34px;
+  height: 34px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  color: var(--slate);
+  background: var(--surface);
+
+  font-size: 13px;
+
+  transition:
+    background var(--transition),
+    color var(--transition);
+}
+
+.mobile-panel-close:hover {
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
+.mobile-panel-nav {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+
+  margin-top: 8px;
+
+  flex: 1;
+}
+
+.mobile-panel-nav button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+
+  padding: 13px 14px;
+
+  border: 0;
+  border-radius: 11px;
+
+  color: var(--slate);
+  background: transparent;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  text-align: left;
+
+  transition:
+    background var(--transition),
+    color var(--transition),
+    transform var(--transition);
+}
+
+.mobile-panel-nav button i {
+  color: var(--muted-light);
+
+  font-style: normal;
+
+  transition: transform var(--transition);
+}
+
+.mobile-panel-nav button:hover,
+.mobile-panel-nav button.is-active {
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
+.mobile-panel-nav button:hover {
+  transform: translateX(2px);
+}
+
+.mobile-panel-nav button:hover i {
+  transform: translateX(4px);
+}
+
+.mobile-panel-login {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  padding: 14px;
+
+  border: 0;
+  border-radius: 12px;
+
+  color: white;
+
+  background:
+    linear-gradient(
+      135deg,
+      #3b82f6,
+      #2563eb
+    );
+
+  font-size: 13px;
+  font-weight: 850;
+
+  box-shadow: 0 12px 26px rgba(37, 99, 235, 0.28);
+
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+.mobile-panel-login:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px rgba(37, 99, 235, 0.32);
+}
+
+.mobile-panel-foot {
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+
+  margin-top: 18px;
+  padding-top: 16px;
+
+  border-top: 1px solid var(--border);
+
+  color: var(--muted);
+
+  font-size: 10px;
+}
+
+.mobile-panel-foot strong {
+  color: var(--navy);
+  font-size: 11px;
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.sims-hero {
+  position: relative;
+
+  min-height: 730px;
+
+  display: flex;
+  align-items: center;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 82% 17%,
+      rgba(37, 99, 235, 0.12),
+      transparent 25%
+    ),
+    radial-gradient(
+      circle at 5% 85%,
+      rgba(14, 165, 233, 0.08),
+      transparent 27%
+    ),
+    linear-gradient(
+      180deg,
+      #f8fbff 0%,
+      #ffffff 82%
+    );
+}
+
+.sims-hero-grid {
+  position: relative;
+  z-index: 5;
+
+  width: 100%;
+
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(500px, 0.9fr);
+
+  align-items: center;
+
+  gap: 65px;
+
+  padding: 82px 0 90px;
+}
+
+/* =========================================================
+   HERO BACKGROUND DECOR
+========================================================= */
+
+.hero-grid-lines {
+  position: absolute;
+  inset: 0;
+
+  opacity: 0.27;
+
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      rgba(148, 163, 184, 0.06) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(148, 163, 184, 0.06) 1px,
+      transparent 1px
+    );
+
+  background-size: 44px 44px;
+
+  mask-image:
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.55),
+      transparent 72%
+    );
+
+  -webkit-mask-image:
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.55),
+      transparent 72%
+    );
+}
+
+.hero-orb {
+  position: absolute;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+
+  filter: blur(1px);
+}
+
+.orb-one {
+  width: 500px;
+  height: 500px;
+
+  top: -200px;
+  right: -180px;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(37, 99, 235, 0.1),
+      transparent 70%
+    );
+}
+
+.orb-two {
+  width: 430px;
+  height: 430px;
+
+  bottom: -220px;
+  left: -200px;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(14, 165, 233, 0.07),
+      transparent 70%
+    );
+}
+
+.orb-three {
+  width: 260px;
+  height: 260px;
+
+  top: 40%;
+  left: 45%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(59, 130, 246, 0.06),
+      transparent 70%
+    );
+}
+
+/* =========================================================
+   HERO CONTENT
+========================================================= */
+
+.sims-hero-content {
+  position: relative;
+  z-index: 5;
+}
+
+.sims-pill {
+  width: fit-content;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 8px 13px;
+
+  border: 1px solid rgba(37, 99, 235, 0.13);
+  border-radius: var(--radius-pill);
+
+  color: var(--primary-dark);
+  background: rgba(239, 246, 255, 0.9);
+
+  font-size: 9px;
+  font-weight: 900;
+
+  letter-spacing: 1.2px;
+
+  box-shadow: var(--shadow-xs);
+}
+
+.sims-pill-dot {
+  position: relative;
+
+  width: 7px;
+  height: 7px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #22c55e;
+}
+
+.sims-pill-dot::after {
+  content: "";
+
+  position: absolute;
+  inset: -4px;
+
+  border: 1px solid rgba(34, 197, 94, 0.22);
+  border-radius: 50%;
+
+  animation: simsPulse 2.3s infinite;
+}
+
+@keyframes simsPulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.sims-hero h1 {
+  max-width: 800px;
+
+  margin: 22px 0 0;
+
+  color: var(--navy);
+
+  font-size: clamp(46px, 5.25vw, 77px);
+  line-height: 0.99;
+
+  letter-spacing: -4.7px;
+
+  font-weight: 900;
+}
+
+.sims-hero h1 span {
+  display: block;
+
+  margin-top: 9px;
+
+  background:
+    linear-gradient(
+      105deg,
+      #2563eb 0%,
+      #3b82f6 45%,
+      #0ea5e9 100%
+    );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  color: transparent;
+}
+
+.sims-hero-description {
+  max-width: 670px;
+
+  margin: 27px 0 0;
+
+  color: var(--slate);
+
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.sims-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 11px;
+
+  margin-top: 31px;
+}
+
+/* =========================================================
+   BUTTON SYSTEM
+========================================================= */
+
+.sims-primary-button,
+.sims-outline-button,
+.dark-button,
+.cta-login-button,
+.cta-secondary-button {
+  min-height: 50px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  border-radius: 11px;
+
+  padding: 0 21px;
+
+  font-size: 11px;
+  font-weight: 850;
+
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    background var(--transition),
+    border-color var(--transition),
+    color var(--transition);
+}
+
+.sims-primary-button {
+  border: 0;
+
+  color: white;
+
+  background:
+    linear-gradient(
+      135deg,
+      #3b82f6,
+      #2563eb 60%,
+      #1d4ed8
+    );
+
+  box-shadow: 0 15px 30px rgba(37, 99, 235, 0.24);
+}
+
+.sims-primary-button:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 20px 40px rgba(37, 99, 235, 0.29);
+}
+
+.sims-outline-button {
+  border: 1px solid rgba(148, 163, 184, 0.3);
+
+  color: var(--navy);
+
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.sims-outline-button:hover {
+  transform: translateY(-3px);
+
+  border-color: #bfdbfe;
+
+  background: white;
+
+  box-shadow: var(--shadow-sm);
+}
+
+.dark-button {
+  margin-top: 28px;
+
+  border: 1px solid var(--navy);
+
+  color: white;
+
+  background:
+    linear-gradient(
+      135deg,
+      #111827,
+      #07111f
+    );
+
+  box-shadow:
+    0 13px 28px rgba(15, 23, 42, 0.13);
+}
+
+.dark-button:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 18px 36px rgba(15, 23, 42, 0.18);
+}
+
+.sims-hero-points {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 9px 20px;
+
+  margin-top: 31px;
+
+  color: var(--muted);
+
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.sims-hero-points div {
+  white-space: nowrap;
+}
+
+.sims-hero-points span {
+  margin-right: 5px;
+
+  color: var(--green);
+
+  font-weight: 900;
+}
+
+/* =========================================================
+   HERO VISUAL
+========================================================= */
+
+.sims-hero-visual {
+  position: relative;
+
+  min-height: 555px;
+}
+
+.visual-glow {
+  position: absolute;
+
+  top: -30px;
+  right: -30px;
+
+  width: 340px;
+  height: 340px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(37, 99, 235, 0.16),
+      transparent 68%
+    );
+
+  filter: blur(10px);
+
+  pointer-events: none;
+}
+
+.sims-image-frame {
+  position: absolute;
+
+  top: 0;
+  right: 0;
+
+  width: min(100%, 600px);
+  height: 410px;
+
+  overflow: hidden;
+
+  border: 7px solid rgba(255, 255, 255, 0.95);
+  border-radius: var(--radius-2xl);
+
+  background: #dbeafe;
+
+  box-shadow: var(--shadow-xl);
+
+  transform:
+    perspective(1300px)
+    rotateY(-2deg);
+
+  transition:
+    transform 600ms var(--ease-out),
+    box-shadow 600ms var(--ease-out);
+}
+
+.sims-image-frame:hover {
+  transform:
+    perspective(1300px)
+    rotateY(0)
+    translateY(-5px);
+
+  box-shadow:
+    0 48px 115px rgba(15, 23, 42, 0.21);
+}
+
+.sims-campus-image {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+
+  transition: transform 800ms var(--ease-out);
+}
+
+.sims-image-frame:hover .sims-campus-image {
+  transform: scale(1.045);
+}
+
+.sims-image-overlay {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(15, 23, 42, 0.02),
+      rgba(15, 23, 42, 0.08) 42%,
+      rgba(7, 17, 31, 0.76) 100%
+    );
+
+  pointer-events: none;
+}
+
+.sims-campus-caption {
+  position: absolute;
+
+  left: 20px;
+  right: 20px;
+  bottom: 18px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  padding: 13px 14px;
+
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+
+  color: white;
+
+  background: rgba(7, 17, 31, 0.57);
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.caption-symbol {
+  width: 37px;
+  height: 37px;
+
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.13);
+
+  font-size: 17px;
+}
+
+.sims-campus-caption div:last-child {
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+.sims-campus-caption strong {
+  font-size: 11px;
+}
+
+.sims-campus-caption span {
+  color: #cbd5e1;
+  font-size: 8px;
+}
+
+/* =========================================================
+   FALLBACK CAMPUS
+========================================================= */
+
+.sims-campus-fallback {
+  position: absolute;
+  inset: 0;
+
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      180deg,
+      #bfdbfe 0%,
+      #eff6ff 62%,
+      #86efac 63%,
+      #22c55e 100%
+    );
+}
+
+.fallback-cloud {
+  position: absolute;
+
+  width: 100px;
+  height: 34px;
+
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.62);
+
+  filter: blur(1px);
+}
+
+.cloud-one {
+  top: 55px;
+  left: 35px;
+}
+
+.cloud-two {
+  top: 100px;
+  right: 45px;
+
+  transform: scale(0.75);
+}
+
+.fallback-sun {
+  position: absolute;
+
+  top: 35px;
+  right: 65px;
+
+  width: 54px;
+  height: 54px;
+
+  border-radius: 50%;
+
+  background: #facc15;
+
+  box-shadow:
+    0 0 40px rgba(250, 204, 21, 0.35);
+}
+
+.fallback-ground {
+  position: absolute;
+
+  right: 0;
+  bottom: 0;
+  left: 0;
+
+  height: 38%;
+
+  background:
+    linear-gradient(
+      180deg,
+      #86efac,
+      #22c55e
+    );
+}
+
+.fallback-campus {
+  position: relative;
+  z-index: 2;
+
+  width: 72%;
+  height: 54%;
+
+  margin-bottom: 11%;
+
+  background: #f8fafc;
+
+  border: 3px solid #cbd5e1;
+
+  box-shadow:
+    0 25px 40px rgba(15, 23, 42, 0.23);
+}
+
+.fallback-main-roof {
+  position: absolute;
+
+  top: -20%;
+  left: -7%;
+  right: -7%;
+
+  height: 23%;
+
+  background: #334155;
+
+  clip-path:
+    polygon(
+      50% 0,
+      100% 100%,
+      0 100%
+    );
+}
+
+.fallback-building-body {
+  position: absolute;
+  inset: 15% 7% 0;
+}
+
+.fallback-top-window {
+  width: 25%;
+  height: 20%;
+
+  margin: 0 auto 10px;
+
+  border: 3px solid white;
+
+  background: #2563eb;
+}
+
+.fallback-windows {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+
+  gap: 7px;
+}
+
+.fallback-windows span {
+  height: 37px;
+
+  border: 2px solid white;
+
+  background: #60a5fa;
+}
+
+.fallback-entrance {
+  position: absolute;
+
+  left: 41%;
+  bottom: 0;
+
+  width: 18%;
+  height: 30%;
+
+  border: 3px solid #94a3b8;
+  border-bottom: 0;
+
+  background: #1e293b;
+}
+
+/* =========================================================
+   FLOATING HERO CARDS
+========================================================= */
+
+.hero-status-card,
+.student-floating-card {
+  position: absolute;
+  z-index: 10;
+
+  border: 1px solid rgba(226, 232, 240, 0.85);
+
+  background: rgba(255, 255, 255, 0.97);
+
+  box-shadow: var(--shadow-md);
+}
+
+.hero-status-card {
+  right: -17px;
+  bottom: 45px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  padding: 12px 14px;
+
+  border-radius: 13px;
+
+  color: var(--navy);
+
+  animation: heroStatusFloat 4.2s ease-in-out infinite;
+}
+
+@keyframes heroStatusFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.hero-status-check {
+  width: 33px;
+  height: 33px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 10px;
+
+  color: #16a34a;
+  background: #ecfdf5;
+
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.hero-status-card div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+.hero-status-card small {
+  color: var(--muted);
+
+  font-size: 7px;
+  font-weight: 900;
+
+  letter-spacing: 0.8px;
+}
+
+.hero-status-card strong {
+  font-size: 8px;
+}
+
+.student-floating-card {
+  left: -22px;
+  bottom: 95px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  padding: 11px 13px;
+
+  border-radius: 14px;
+
+  animation:
+    heroStatusFloat 5s ease-in-out infinite;
+}
+
+.student-floating-image {
+  position: relative;
+
+  width: 40px;
+  height: 40px;
+
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  overflow: hidden;
+
+  border-radius: 11px;
+
+  background: var(--primary-light);
+
+  font-size: 20px;
+}
+
+.student-floating-image img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+.student-floating-image span {
+  position: absolute;
+  inset: 0;
+
+  display: grid;
+  place-items: center;
+}
+
+.student-floating-card div:last-child {
+  display: flex;
+  flex-direction: column;
+
+  gap: 2px;
+}
+
+.student-floating-card small {
+  color: var(--muted);
+
+  font-size: 7px;
+  font-weight: 900;
+
+  letter-spacing: 0.8px;
+}
+
+.student-floating-card strong {
+  color: var(--navy);
+  font-size: 9px;
+}
+
+/* =========================================================
+   HERO RINGS
+========================================================= */
+
+.hero-ring {
+  position: absolute;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.ring-one {
+  width: 100px;
+  height: 100px;
+
+  top: 24px;
+  left: -25px;
+
+  border: 1px solid rgba(37, 99, 235, 0.14);
+}
+
+.ring-two {
+  width: 22px;
+  height: 22px;
+
+  top: -17px;
+  right: 29px;
+
+  background: var(--primary);
+
+  opacity: 0.85;
+
+  box-shadow:
+    0 0 0 7px rgba(37, 99, 235, 0.08);
+}
+
+/* =========================================================
+   OVERVIEW / STATISTICS
+========================================================= */
+
+.sims-overview {
+  position: relative;
+  z-index: 20;
+
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+
+  background: white;
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.overview-card {
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+
+  padding: 22px 19px;
+
+  border-right: 1px solid var(--border);
+
+  transition: background var(--transition);
+}
+
+.overview-card:last-child {
+  border-right: 0;
+}
+
+.overview-card:hover {
+  background: var(--surface);
+}
+
+.stat-icon {
+  width: 46px;
+  height: 46px;
+
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  border-radius: 13px;
+
+  background: var(--primary-light);
+
+  font-size: 20px;
+}
+
+.stat-body {
+  display: flex;
+  flex-direction: column;
+
+  gap: 2px;
+
+  min-width: 0;
+}
+
+.stat-value {
+  color: var(--navy);
+
+  font-size: 25px;
+  font-weight: 900;
+
+  letter-spacing: -1px;
+  line-height: 1;
+}
+
+.overview-card span {
+  color: var(--muted);
+
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.overview-card small {
+  color: var(--muted-light);
+  font-size: 8px;
+}
+
+/* =========================================================
+   INTRODUCTION
+========================================================= */
+
+.sims-introduction {
+  padding: 105px 0;
+
+  background: white;
+}
+
+.intro-grid {
+  display: grid;
+
+  grid-template-columns: 0.25fr 0.75fr;
+
+  gap: 55px;
+
+  align-items: start;
+}
+
+.intro-label {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  color: var(--muted);
+
+  font-size: 9px;
+  font-weight: 900;
+
+  letter-spacing: 1.3px;
+}
+
+.section-number {
+  width: 31px;
+  height: 31px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 9px;
+
+  color: var(--primary);
+
+  background: var(--primary-light);
+
+  font-size: 8px;
+}
+
+.intro-content {
+  max-width: 850px;
+}
+
+.intro-content h2 {
+  margin: 0;
+
+  color: var(--navy);
+
+  font-size: clamp(35px, 4vw, 50px);
+
+  line-height: 1.08;
+
+  letter-spacing: -2px;
+}
+
+.intro-content h2 span {
+  color: var(--primary);
+}
+
+.intro-content p {
+  max-width: 760px;
+
+  margin: 23px 0 0;
+
+  color: var(--muted);
+
+  font-size: 14px;
+
+  line-height: 1.9;
+}
+
+.intro-line {
+  width: 100%;
+  height: 1px;
+
+  margin-top: 35px;
+
+  background:
+    linear-gradient(
+      90deg,
+      var(--primary),
+      rgba(37, 99, 235, 0.09),
+      transparent
+    );
+}
+
+/* =========================================================
+   COMMON SECTION
+========================================================= */
+
+.sims-section {
+  scroll-margin-top: 80px;
+
+  padding: 110px 0;
+}
+
+.section-heading {
+  max-width: 780px;
+
+  margin: 0 auto 52px;
+
+  text-align: center;
+}
+
+.section-heading-left {
+  margin-left: 0;
+  text-align: left;
+}
+
+.section-eyebrow {
+  color: var(--primary);
+
+  font-size: 9px;
+  font-weight: 900;
+
+  letter-spacing: 1.6px;
+
+  text-transform: uppercase;
+}
+
+.section-heading h2 {
+  margin: 11px 0 15px;
+
+  color: var(--navy);
+
+  font-size: clamp(34px, 4vw, 49px);
+
+  line-height: 1.05;
+
+  letter-spacing: -2px;
+
+  font-weight: 900;
+}
+
+.section-heading h2 span {
+  color: var(--primary);
+}
+
+.section-heading p {
+  max-width: 700px;
+
+  margin: 0 auto;
+
+  color: var(--muted);
+
+  font-size: 13px;
+
+  line-height: 1.85;
+}
+
+.section-heading-left p {
+  margin-left: 0;
+}
+
+/* =========================================================
+   SMART REVEAL
+========================================================= */
+
+[data-reveal] {
+  opacity: 0;
+
+  transform: translateY(28px);
+
+  transition:
+    opacity 700ms var(--ease),
+    transform 700ms var(--ease);
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   FEATURES SECTION
+========================================================= */
+
+.features-section {
+  background: var(--surface);
+}
+
+.smart-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-bottom: 40px;
+  padding: 15px;
+
+  border: 1px solid var(--border-soft);
+  border-radius: 18px;
+
+  background: white;
+
+  box-shadow: var(--shadow-xs);
+}
+
+.smart-search {
+  position: relative;
+
+  flex: 1 1 260px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 0 14px;
+
+  border: 1px solid var(--border);
+  border-radius: 12px;
+
+  background: var(--surface);
+
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition),
+    background var(--transition);
+}
+
+.smart-search:focus-within {
+  border-color: rgba(37, 99, 235, 0.4);
+
+  background: white;
+
+  box-shadow:
+    0 0 0 4px rgba(37, 99, 235, 0.09);
+}
+
+.smart-search > span {
+  flex-shrink: 0;
+  font-size: 13px;
+}
+
+.smart-search input {
+  flex: 1;
+
+  min-width: 0;
+
+  border: 0;
+
+  padding: 13px 0;
+
+  color: var(--navy);
+  background: transparent;
+
+  font-size: 11px;
+
+  outline: none;
+}
+
+.smart-search input::placeholder {
+  color: var(--muted-light);
+}
+
+.search-clear {
+  width: 22px;
+  height: 22px;
+
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  border: 0;
+  border-radius: 50%;
+
+  color: var(--muted);
+
+  background: var(--surface-dark);
+
+  font-size: 10px;
+
+  transition:
+    background var(--transition),
+    color var(--transition);
+}
+
+.search-clear:hover {
+  color: white;
+  background: var(--primary);
+}
+
+.category-buttons {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 6px;
+}
+
+.category-buttons button {
+  padding: 10px 14px;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  color: var(--slate);
+
+  background: white;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  transition:
+    border-color var(--transition),
+    color var(--transition),
+    background var(--transition),
+    transform var(--transition);
+}
+
+.category-buttons button:hover {
+  border-color: rgba(37, 99, 235, 0.3);
+
+  color: var(--primary);
+
+  background: var(--primary-light);
+
+  transform: translateY(-1px);
+}
+
+.category-buttons button.active {
+  border-color: transparent;
+
+  color: white;
+
+  background:
+    linear-gradient(
+      135deg,
+      #3b82f6,
+      #2563eb
+    );
+
+  box-shadow:
+    0 8px 18px rgba(37, 99, 235, 0.22);
+}
+
+/* =========================================================
+   FEATURE GRID
+========================================================= */
+
+.features-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 17px;
+}
+
+.feature-card {
+  position: relative;
+
+  min-height: 260px;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 26px;
+
+  overflow: hidden;
+
+  border: 1px solid var(--border-soft);
+  border-radius: 19px;
+
+  background: white;
+
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    border-color var(--transition);
+}
+
+.feature-card::before {
+  content: "";
+
+  position: absolute;
+
+  width: 160px;
+  height: 160px;
+
+  top: -75px;
+  right: -75px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(37, 99, 235, 0.1),
+      transparent 70%
+    );
+
+  opacity: 0;
+
+  transition: opacity var(--transition);
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+
+  border-color: rgba(37, 99, 235, 0.17);
+
+  box-shadow: var(--shadow-md);
+}
+
+.feature-card:hover::before {
+  opacity: 1;
+}
+
+.feature-card-top {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.feature-icon {
+  width: 53px;
+  height: 53px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(37, 99, 235, 0.1);
+
+  border-radius: 14px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #eff6ff,
+      #dbeafe
+    );
+
+  font-size: 22px;
+
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+.feature-card:hover .feature-icon {
+  transform: translateY(-2px) scale(1.04);
+
+  box-shadow:
+    0 10px 22px rgba(37, 99, 235, 0.12);
+}
+
+.feature-index {
+  color: #cbd5e1;
+
+  font-size: 8px;
+  font-weight: 900;
+}
+
+.smart-card-category {
+  position: relative;
+  z-index: 2;
+
+  width: fit-content;
+
+  margin-top: 18px;
+
+  padding: 4px 9px;
+
+  border-radius: var(--radius-pill);
+
+  color: var(--primary);
+
+  background: var(--primary-light);
+
+  font-size: 7px;
+  font-weight: 900;
+
+  letter-spacing: 0.9px;
+
+  text-transform: uppercase;
+}
+
+.feature-card h3 {
+  position: relative;
+  z-index: 2;
+
+  margin: 12px 0 8px;
+
+  color: var(--navy);
+
+  font-size: 16px;
+  font-weight: 850;
+}
+
+.feature-card p {
+  position: relative;
+  z-index: 2;
+
+  margin: 0;
+
+  color: var(--muted);
+
+  font-size: 11px;
+
+  line-height: 1.8;
+
+  flex: 1;
+}
+
+.card-action {
+  position: relative;
+  z-index: 2;
+
+  margin-top: 18px;
+
+  align-self: flex-start;
+
+  display: inline-flex;
+  align-items: center;
+
+  gap: 7px;
+
+  border: 0;
+  padding: 0;
+
+  color: var(--primary);
+
+  background: transparent;
+
+  font-size: 10px;
+  font-weight: 850;
+
+  transition:
+    gap var(--transition),
+    color var(--transition);
+}
+
+.card-action:hover {
+  gap: 12px;
+  color: var(--primary-dark);
+}
+
+.feature-bottom-line {
+  position: absolute;
+
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  height: 3px;
+
+  overflow: hidden;
+
+  background: #eff6ff;
+}
+
+.feature-bottom-line span {
+  display: block;
+
+  width: 0;
+  height: 100%;
+
+  background:
+    linear-gradient(
+      90deg,
+      var(--primary),
+      #38bdf8
+    );
+
+  transition: width 400ms ease;
+}
+
+.feature-card:hover .feature-bottom-line span {
+  width: 100%;
+}
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.empty-feature-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 6px;
+
+  padding: 70px 25px;
+
+  border: 1px dashed var(--border);
+  border-radius: 20px;
+
+  background: white;
+
+  text-align: center;
+}
+
+.empty-icon {
+  width: 60px;
+  height: 60px;
+
+  display: grid;
+  place-items: center;
+
+  margin-bottom: 8px;
+
+  border-radius: 16px;
+
+  background: var(--primary-light);
+
+  font-size: 24px;
+}
+
+.empty-feature-state h3 {
+  margin: 0;
+
+  color: var(--navy);
+
+  font-size: 15px;
+  font-weight: 850;
+}
+
+.empty-feature-state p {
+  margin: 0;
+
+  color: var(--muted);
+
+  font-size: 11px;
+}
+
+.empty-feature-state button {
+  margin-top: 14px;
+
+  padding: 11px 20px;
+
+  border: 0;
+  border-radius: 11px;
+
+  color: white;
+
+  background:
+    linear-gradient(
+      135deg,
+      #3b82f6,
+      #2563eb
+    );
+
+  font-size: 10px;
+  font-weight: 850;
+
+  box-shadow:
+    0 10px 22px rgba(37, 99, 235, 0.22);
+
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+.empty-feature-state button:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 14px 28px rgba(37, 99, 235, 0.28);
+}
+
+/* =========================================================
+   ACADEMIC SECTION
+========================================================= */
+
+.academic-section {
+  background:
+    linear-gradient(
+      180deg,
+      #ffffff,
+      #f8fafc
+    );
+}
+
+.academic-layout {
+  display: grid;
+
+  grid-template-columns: 0.9fr 1.1fr;
+
+  align-items: center;
+
+  gap: 85px;
+}
+
+.academic-copy h2 {
+  margin: 11px 0 0;
+
+  color: var(--navy);
+
+  font-size: clamp(34px, 4vw, 49px);
+
+  line-height: 1.05;
+
+  letter-spacing: -2px;
+
+  font-weight: 900;
+}
+
+.academic-copy h2 span {
+  color: var(--primary);
+}
+
+.academic-copy p {
+  max-width: 570px;
+
+  margin: 22px 0 0;
+
+  color: var(--muted);
+
+  font-size: 13px;
+
+  line-height: 1.9;
+}
+
+.academic-path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  gap: 6px;
+
+  margin-top: 25px;
+}
+
+.academic-path span {
+  padding: 7px 9px;
+
+  border-radius: 8px;
+
+  color: var(--primary-dark);
+
+  background: var(--primary-light);
+
+  font-size: 7px;
+  font-weight: 800;
+}
+
+.academic-path i {
+  color: #94a3b8;
+
+  font-size: 10px;
+  font-style: normal;
+}
+
+/* =========================================================
+   ACADEMIC ITEMS
+========================================================= */
+
+.academic-structure {
+  display: grid;
+  gap: 11px;
+}
+
+.academic-item {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+
+  padding: 14px 16px;
+
+  border: 1px solid rgba(148, 163, 184, 0.16);
+
+  border-radius: 15px;
+
+  background: white;
+
+  box-shadow:
+    0 6px 20px rgba(15, 23, 42, 0.03);
+
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.academic-item:hover {
+  transform: translateX(6px);
+
+  border-color: rgba(37, 99, 235, 0.18);
+
+  box-shadow: var(--shadow-sm);
+}
+
+.academic-number {
+  width: 40px;
+  height: 40px;
+
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  border-radius: 11px;
+
+  color: var(--primary);
+
+  background: var(--primary-light);
+
+  font-size: 8px;
+  font-weight: 900;
+}
+
+.academic-item-content {
+  display: flex;
+  flex-direction: column;
+
+  gap: 2px;
+}
+
+.academic-item-content span {
+  color: var(--primary);
+
+  font-size: 7px;
+  font-weight: 900;
+
+  letter-spacing: 1px;
+}
+
+.academic-item-content strong {
+  color: var(--navy);
+
+  font-size: 13px;
+  font-weight: 850;
+}
+
+.academic-item-content p {
+  margin: 2px 0 0;
+
+  color: var(--muted);
+
+  font-size: 8px;
+  line-height: 1.5;
+}
+
+.academic-line {
+  position: absolute;
+
+  left: 35px;
+  bottom: -12px;
+
+  width: 2px;
+  height: 12px;
+
+  z-index: 5;
+
+  background: #bfdbfe;
+}
+
+/* =========================================================
+   MODULES
+========================================================= */
+
+.modules-section {
+  background: white;
+}
+
+.modules-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 13px;
+}
+
+.module-card {
+  position: relative;
+
+  min-height: 175px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  padding: 20px;
+
+  border: 1px solid var(--border-soft);
+
+  border-radius: 17px;
+
+  background:
+    linear-gradient(
+      145deg,
+      white,
+      #f8fafc
+    );
+
+  cursor: pointer;
+
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    border-color var(--transition);
+}
+
+.module-card:hover {
+  transform: translateY(-6px);
+
+  border-color: #bfdbfe;
+
+  box-shadow: var(--shadow-md);
+}
+
+.module-number {
+  position: absolute;
+
+  top: 13px;
+  right: 14px;
+
+  color: #cbd5e1;
+
+  font-size: 8px;
+  font-weight: 900;
+}
+
+.module-icon {
+  width: 47px;
+  height: 47px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 13px;
+
+  background: var(--primary-light);
+
+  font-size: 20px;
+
+  transition:
+    transform var(--transition),
+    background var(--transition);
+}
+
+.module-card:hover .module-icon {
+  transform: scale(1.06);
+
+  background: var(--primary-soft);
+}
+
+.module-category {
+  color: var(--primary);
+
+  font-size: 7px;
+  font-weight: 900;
+
+  letter-spacing: 0.9px;
+
+  text-transform: uppercase;
+}
+
+.module-information h3 {
+  margin: 6px 0 4px;
+
+  color: var(--navy);
+
+  font-size: 13px;
+  font-weight: 850;
+}
+
+.module-information p {
+  margin: 0;
+
+  color: var(--muted);
+
+  font-size: 8px;
+  line-height: 1.6;
+}
+
+.module-arrow {
+  position: absolute;
+
+  right: 18px;
+  bottom: 19px;
+
+  color: var(--primary);
+
+  font-size: 14px;
+
+  transition: transform var(--transition);
+}
+
+.module-card:hover .module-arrow {
+  transform: translateX(5px);
+}
+
+/* =========================================================
+   ROLES
+========================================================= */
+
+.roles-section {
+  background: var(--surface);
+}
+
+.roles-layout {
+  display: grid;
+
+  grid-template-columns: 0.82fr 1.18fr;
+
+  gap: 65px;
+
+  align-items: start;
+}
+
+.roles-content h2 {
+  margin: 11px 0 0;
+
+  color: var(--navy);
+
+  font-size: clamp(34px, 4vw, 49px);
+
+  line-height: 1.05;
+
+  letter-spacing: -2px;
+
+  font-weight: 900;
+}
+
+.roles-content h2 span {
+  color: var(--primary);
+}
+
+.roles-content p {
+  max-width: 535px;
+
+  margin: 22px 0 0;
+
+  color: var(--muted);
+
+  font-size: 13px;
+
+  line-height: 1.9;
+}
+
+.security-box {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  max-width: 510px;
+
+  margin-top: 27px;
+  padding: 15px;
+
+  border: 1px solid #dbeafe;
+
+  border-radius: 15px;
+
+  background: white;
+
+  box-shadow: var(--shadow-xs);
+}
+
+.security-icon {
+  width: 40px;
+  height: 40px;
+
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  border-radius: 11px;
+
+  background: var(--primary-light);
+
+  font-size: 16px;
+}
+
+.security-box div:last-child {
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+.security-box strong {
+  color: var(--navy);
+
+  font-size: 10px;
+}
+
+.security-box span {
+  color: var(--muted);
+
+  font-size: 8px;
+
+  line-height: 1.5;
+}
+
+.roles-grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 12px;
+}
+
+.role-card {
+  position: relative;
+
+  display: flex;
+  align-items: flex-start;
+
+  gap: 11px;
+
+  padding: 17px;
+
+  border: 1px solid var(--border-soft);
+
+  border-radius: 15px;
+
+  background: white;
+
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    border-color var(--transition);
+}
+
+.role-card:hover {
+  transform: translateY(-5px);
+
+  border-color: #dbeafe;
+
+  box-shadow: var(--shadow-sm);
+}
+
+.role-icon {
+  width: 39px;
+  height: 39px;
+
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  border-radius: 11px;
+
+  background: var(--primary-light);
+
+  font-size: 16px;
+
+  transition: transform var(--transition);
+}
+
+.role-card:hover .role-icon {
+  transform: scale(1.07);
+}
+
+.role-details h3 {
+  margin: 1px 0 5px;
+
+  color: var(--navy);
+
+  font-size: 11px;
+  font-weight: 850;
+}
+
+.role-details p {
+  margin: 0;
+
+  color: var(--muted);
+
+  font-size: 8px;
+  line-height: 1.55;
+}
+
+.role-arrow {
+  position: absolute;
+
+  top: 16px;
+  right: 14px;
+
+  color: var(--primary);
+
+  font-size: 12px;
+
+  opacity: 0;
+
+  transition:
+    opacity var(--transition),
+    transform var(--transition);
+}
+
+.role-card:hover .role-arrow {
+  opacity: 1;
+  transform: translateX(3px);
+}
+
+/* =========================================================
+   FINAL CTA
+========================================================= */
+
+.sims-final-cta {
+  padding: 55px 0 100px;
+
+  background: var(--surface);
+}
+
+.final-cta-card {
+  position: relative;
+
+  min-height: 330px;
+
+  display: grid;
+
+  grid-template-columns: 1fr 0.45fr;
+
+  align-items: center;
+
+  overflow: hidden;
+
+  border-radius: 29px;
+
+  background:
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(59, 130, 246, 0.3),
+      transparent 27%
+    ),
+    linear-gradient(
+      135deg,
+      #07111f,
+      #0f172a 48%,
+      #1e3a8a
+    );
+
+  box-shadow: var(--shadow-xl);
+}
+
+.cta-light {
+  position: absolute;
+
+  top: -50%;
+  left: -10%;
+
+  width: 500px;
+  height: 500px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(59, 130, 246, 0.14),
+      transparent 68%
+    );
+
+  pointer-events: none;
+}
+
+.final-cta-content {
+  position: relative;
+  z-index: 5;
+
+  padding: 58px;
+}
+
+.cta-label {
+  color: #93c5fd;
+
+  font-size: 8px;
+  font-weight: 900;
+
+  letter-spacing: 1.4px;
+
+  text-transform: uppercase;
+}
+
+.final-cta-content h2 {
+  max-width: 650px;
+
+  margin: 13px 0;
+
+  color: white;
+
+  font-size: clamp(35px, 4vw, 51px);
+
+  line-height: 1.04;
+
+  letter-spacing: -2px;
+
+  font-weight: 900;
+}
+
+.final-cta-content h2 span {
+  color: #60a5fa;
+}
+
+.final-cta-content p {
+  max-width: 560px;
+
+  margin: 0;
+
+  color: #cbd5e1;
+
+  font-size: 12px;
+
+  line-height: 1.8;
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 11px;
+
+  margin-top: 25px;
+}
+
+.cta-login-button {
+  border: 0;
+
+  color: var(--primary-dark);
+
+  background: white;
+
+  box-shadow:
+    0 14px 30px rgba(2, 6, 23, 0.17);
+}
+
+.cta-login-button:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 20px 40px rgba(2, 6, 23, 0.22);
+}
+
+.cta-secondary-button {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+
+  color: white;
+
+  background: rgba(255, 255, 255, 0.06);
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.cta-secondary-button:hover {
+  transform: translateY(-3px);
+
+  border-color: rgba(255, 255, 255, 0.4);
+
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* =========================================================
+   CTA DECORATION
+========================================================= */
+
+.cta-decoration {
+  position: relative;
+
+  min-height: 330px;
+}
+
+.cta-ring {
+  position: absolute;
+
+  border: 1px solid rgba(255, 255, 255, 0.09);
+
+  border-radius: 50%;
+}
+
+.ring-a {
+  width: 390px;
+  height: 390px;
+
+  top: -90px;
+  right: -85px;
+}
+
+.ring-b {
+  width: 280px;
+  height: 280px;
+
+  top: -35px;
+  right: -30px;
+}
+
+.ring-c {
+  width: 170px;
+  height: 170px;
+
+  top: 20px;
+  right: 25px;
+}
+
+.cta-symbol {
+  position: absolute;
+
+  top: 84px;
+  right: 82px;
+
+  width: 115px;
+  height: 115px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  border-radius: 30px;
+
+  color: white;
+
+  background: rgba(255, 255, 255, 0.07);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  font-size: 50px;
+  font-weight: 900;
+
+  box-shadow:
+    0 25px 60px rgba(2, 6, 23, 0.22);
+
+  animation:
+    ctaFloat 5s ease-in-out infinite;
+}
+
+@keyframes ctaFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-9px) rotate(1deg);
+  }
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.sims-footer {
+  position: relative;
+
+  padding: 60px 0 25px;
+
+  overflow: hidden;
+
+  color: #94a3b8;
+
+  background:
+    radial-gradient(
+      circle at 15% 0%,
+      rgba(37, 99, 235, 0.16),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 90% 100%,
+      rgba(59, 130, 246, 0.1),
+      transparent 45%
+    ),
+    #020617;
+}
+
+.footer-glow {
+  position: absolute;
+
+  top: -160px;
+  left: 50%;
+
+  width: 700px;
+  height: 320px;
+
+  transform: translateX(-50%);
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(59, 130, 246, 0.22),
+      transparent 70%
+    );
+
+  filter: blur(40px);
+
+  pointer-events: none;
+}
+
+/* =========================================================
+   FOOTER TOP
+========================================================= */
+
+.footer-top {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 40px;
+
+  align-items: center;
+
+  padding-bottom: 40px;
+
+  border-bottom:
+    1px solid rgba(148, 163, 184, 0.11);
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+}
+
+.footer-logo {
+  width: 52px;
+  height: 52px;
+
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  border-radius: 14px;
+
+  color: white;
+
+  background:
+    linear-gradient(
+      135deg,
+      #3b82f6,
+      #1d4ed8
+    );
+
+  font-size: 20px;
+  font-weight: 900;
+
+  box-shadow:
+    0 15px 30px rgba(37, 99, 235, 0.3);
+}
+
+.footer-brand-text {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+.footer-brand-text strong {
+  color: white;
+
+  font-size: 14px;
+  font-weight: 850;
+
+  letter-spacing: -0.3px;
+}
+
+.footer-brand-text span {
+  color: #60a5fa;
+
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.footer-brand-text small {
+  color: #64748b;
+
+  font-size: 9px;
+}
+
+/* =========================================================
+   NEWSLETTER
+========================================================= */
+
+.footer-newsletter {
+  display: flex;
+  flex-direction: column;
+
+  gap: 11px;
+}
+
+.footer-newsletter label {
+  color: #cbd5e1;
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.newsletter-field {
+  display: flex;
+
+  gap: 8px;
+
+  padding: 6px;
+
+  border:
+    1px solid rgba(148, 163, 184, 0.18);
+
+  border-radius: 13px;
+
+  background: rgba(15, 23, 42, 0.6);
+
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.newsletter-field:focus-within {
+  border-color: rgba(59, 130, 246, 0.55);
+
+  box-shadow:
+    0 0 0 4px rgba(59, 130, 246, 0.12);
+}
+
+.newsletter-field input {
+  flex: 1;
+
+  min-width: 0;
+
+  border: 0;
+
+  padding: 11px 12px;
+
+  color: white;
+
+  background: transparent;
+
+  font-size: 11px;
+
+  outline: none;
+}
+
+.newsletter-field input::placeholder {
+  color: #64748b;
+}
+
+.newsletter-field button {
+  padding: 11px 20px;
+
+  border: 0;
+  border-radius: 9px;
+
+  color: white;
+
+  background:
+    linear-gradient(
+      135deg,
+      #3b82f6,
+      #2563eb
+    );
+
+  font-size: 10px;
+  font-weight: 850;
+
+  white-space: nowrap;
+
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+.newsletter-field button:hover {
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 10px 22px rgba(37, 99, 235, 0.3);
+}
+
+.newsletter-success {
+  color: #4ade80;
+
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* =========================================================
+   FOOTER MIDDLE
+========================================================= */
+
+.footer-middle {
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: 30px;
+
+  padding: 42px 0;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+.footer-column h4 {
+  margin: 0 0 6px;
+
+  color: white;
+
+  font-size: 11px;
+  font-weight: 850;
+
+  letter-spacing: 0.6px;
+
+  text-transform: uppercase;
+}
+
+.footer-column button {
+  width: fit-content;
+
+  border: 0;
+  padding: 0;
+
+  color: #94a3b8;
+
+  background: transparent;
+
+  font-size: 11px;
+
+  text-align: left;
+
+  transition:
+    color var(--transition),
+    transform var(--transition);
+}
+
+.footer-column button:hover {
+  color: white;
+
+  transform: translateX(3px);
+}
+
+.footer-contact span {
+  color: #94a3b8;
+
+  font-size: 11px;
+
+  transition: color var(--transition);
+}
+
+.footer-contact span:hover {
+  color: white;
+}
+
+/* =========================================================
+   FOOTER BOTTOM
+========================================================= */
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+
+  padding-top: 25px;
+
+  border-top:
+    1px solid rgba(148, 163, 184, 0.11);
+
+  color: #64748b;
+
+  font-size: 10px;
+}
+
+.footer-socials {
+  display: flex;
+
+  gap: 8px;
+}
+
+.footer-socials button {
+  width: 34px;
+  height: 34px;
+
+  display: grid;
+  place-items: center;
+
+  border:
+    1px solid rgba(148, 163, 184, 0.18);
+
+  border-radius: 10px;
+
+  color: #cbd5e1;
+
+  background: rgba(15, 23, 42, 0.6);
+
+  font-size: 11px;
+  font-weight: 700;
+
+  transition: all var(--transition);
+}
+
+.footer-socials button:hover {
+  color: white;
+
+  border-color: rgba(59, 130, 246, 0.5);
+
+  background:
+    linear-gradient(
+      135deg,
+      #3b82f6,
+      #1d4ed8
+    );
+
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 10px 22px rgba(37, 99, 235, 0.28);
+}
+
+.footer-tags {
+  color: #475569;
+}
+
+/* =========================================================
+   BACK TO TOP
+========================================================= */
+
+.sims-back-to-top {
+  position: fixed;
+
+  right: 22px;
+  bottom: 22px;
+
+  z-index: 9000;
+
+  width: 48px;
+  height: 48px;
+
+  display: grid;
+  place-items: center;
+
+  border: 0;
+  border-radius: 14px;
+
+  color: white;
+
+  background:
+    linear-gradient(
+      135deg,
+      #3b82f6,
+      #2563eb
+    );
+
+  font-size: 16px;
+  font-weight: 900;
+
+  box-shadow:
+    0 15px 30px rgba(37, 99, 235, 0.35);
+
+  opacity: 0;
+
+  transform: translateY(15px);
+
+  pointer-events: none;
+
+  transition:
+    opacity var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+
+.sims-back-to-top.is-visible {
+  opacity: 1;
+
+  transform: translateY(0);
+
+  pointer-events: auto;
+}
+
+.sims-back-to-top:hover {
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 22px 45px rgba(37, 99, 235, 0.42);
+}
+
+/* =========================================================
+   TABLET — 1150px
+========================================================= */
+
+@media (max-width: 1150px) {
+  .sims-hero-grid {
+    grid-template-columns: 1fr;
+
+    gap: 65px;
+  }
+
+  .sims-hero-content {
+    max-width: 850px;
+  }
+
+  .sims-hero-visual {
+    width: min(100%, 680px);
+
+    margin-inline: auto;
+  }
+
+  .academic-layout {
+    grid-template-columns: 1fr;
+
+    gap: 50px;
+  }
+
+  .roles-layout {
+    grid-template-columns: 1fr;
+
+    gap: 40px;
+  }
+
+  .modules-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .footer-middle {
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 30px 40px;
+  }
+}
+
+/* =========================================================
+   TABLET — 850px
+========================================================= */
+
+@media (max-width: 850px) {
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .modules-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sims-nav {
+    display: none;
+  }
+
+  .sims-menu-toggle {
+    display: flex;
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr;
+
+    gap: 30px;
+  }
+}
+
+/* =========================================================
+   MOBILE — 680px
+========================================================= */
+
+@media (max-width: 680px) {
+  :root {
+    --nav-height: 68px;
+  }
+
+  .sims-container {
+    width: calc(100% - 30px);
+  }
+
+  .sims-navbar-inner {
+    min-height: 68px;
+  }
+
+  .sims-brand-logo {
+    width: 41px;
+    height: 41px;
+  }
+
+  .sims-brand-info strong {
+    font-size: 14px;
+  }
+
+  .sims-brand-info small {
+    display: none;
+  }
+
+  /* Hero */
+
+  .sims-hero {
+    min-height: auto;
+  }
+
+  .sims-hero-grid {
+    padding: 58px 0 70px;
+
+    gap: 52px;
+  }
+
+  .sims-hero h1 {
+    font-size: clamp(39px, 11vw, 57px);
+
+    letter-spacing: -2.8px;
+  }
+
+  .sims-hero-description {
+    font-size: 13px;
+  }
+
+  .sims-hero-actions {
+    flex-direction: column;
+
+    align-items: stretch;
+  }
+
+  .sims-primary-button,
+  .sims-outline-button {
+    width: 100%;
+  }
+
+  .sims-hero-points {
+    gap: 8px 14px;
+
+    font-size: 8px;
+  }
+
+  .sims-hero-visual {
+    min-height: 475px;
+  }
+
+  .sims-image-frame {
+    position: relative;
+
+    width: 100%;
+    height: 245px;
+
+    border-width: 5px;
+
+    border-radius: 22px;
+
+    transform: none;
+  }
+
+  .sims-image-frame:hover {
+    transform: translateY(-2px);
+  }
+
+  .hero-status-card,
+  .student-floating-card {
+    display: none;
+  }
+
+  /* Overview */
+
+  .overview-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .overview-card {
+    padding: 16px 12px;
+
+    border-bottom: 1px solid var(--border);
+  }
+
+  .overview-card:nth-child(2),
+  .overview-card:nth-child(4) {
+    border-right: 0;
+  }
+
+  .overview-card:nth-child(3),
+  .overview-card:nth-child(4) {
+    border-bottom: 0;
+  }
+
+  .stat-value {
+    font-size: 21px;
+  }
+
+  /* Introduction */
+
+  .sims-introduction {
+    padding: 78px 0;
+  }
+
+  .intro-grid {
+    grid-template-columns: 1fr;
+
+    gap: 25px;
+  }
+
+  .intro-content h2 {
+    font-size: 34px;
+  }
+
+  /* Sections */
+
+  .sims-section {
+    padding: 78px 0;
+  }
+
+  .section-heading {
+    margin-bottom: 38px;
+  }
+
+  .section-heading h2 {
+    font-size: 33px;
+  }
+
+  /* Smart filters */
+
+  .smart-filter-bar {
+    flex-direction: column;
+
+    align-items: stretch;
+  }
+
+  .smart-search {
+    width: 100%;
+  }
+
+  .category-buttons {
+    width: 100%;
+
+    overflow-x: auto;
+
+    padding-bottom: 3px;
+
+    flex-wrap: nowrap;
+
+    scrollbar-width: none;
+  }
+
+  .category-buttons::-webkit-scrollbar {
+    display: none;
+  }
+
+  .category-buttons button {
+    white-space: nowrap;
+
+    flex-shrink: 0;
+  }
+
+  /* Cards */
+
+  .features-grid,
+  .modules-grid,
+  .roles-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Academic */
+
+  .academic-layout {
+    gap: 38px;
+  }
+
+  .academic-copy h2 {
+    font-size: 34px;
+  }
+
+  .academic-path {
+    gap: 5px;
+  }
+
+  .academic-path span {
+    font-size: 6px;
+  }
+
+  .academic-item-content p {
+    max-width: 240px;
+  }
+
+  /* CTA */
+
+  .sims-final-cta {
+    padding: 50px 0 80px;
+  }
+
+  .final-cta-card {
+    grid-template-columns: 1fr;
+
+    min-height: 0;
+  }
+
+  .final-cta-content {
+    padding: 43px 26px 48px;
+  }
+
+  .final-cta-content h2 {
+    font-size: 34px;
+  }
+
+  .cta-decoration {
+    display: none;
+  }
+
+  /* Footer */
+
+  .footer-top {
+    padding-bottom: 30px;
+  }
+
+  .footer-middle {
+    grid-template-columns: 1fr 1fr;
+
+    gap: 26px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 14px;
+  }
+
+  .sims-back-to-top {
+    right: 16px;
+    bottom: 16px;
+
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE — 430px
+========================================================= */
+
+@media (max-width: 430px) {
+  .sims-hero h1 {
+    font-size: 38px;
+
+    letter-spacing: -2.2px;
+  }
+
+  .sims-hero-visual {
+    min-height: 440px;
+  }
+
+  .sims-image-frame {
+    height: 220px;
+  }
+
+  .sims-campus-caption {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+
+    padding: 9px 10px;
+  }
+
+  .caption-symbol {
+    width: 31px;
+    height: 31px;
+
+    font-size: 14px;
+  }
+
+  .sims-campus-caption strong {
+    font-size: 9px;
+  }
+
+  .sims-campus-caption span {
+    font-size: 7px;
+  }
+
+  .overview-card {
+    gap: 10px;
+  }
+
+  .stat-icon {
+    width: 40px;
+    height: 40px;
+
+    font-size: 17px;
+  }
+
+  .stat-value {
+    font-size: 19px;
+  }
+
+  .section-heading h2 {
+    font-size: 30px;
+  }
+
+  .academic-copy h2 {
+    font-size: 31px;
+  }
+
+  .footer-middle {
+    grid-template-columns: 1fr;
+  }
+
+  .newsletter-field {
+    flex-direction: column;
+  }
+
+  .newsletter-field button {
+    width: 100%;
+  }
+}
+
+/* =========================================================
+   VERY SMALL DEVICES — 360px
+========================================================= */
+
+@media (max-width: 360px) {
+  .sims-container {
+    width: calc(100% - 22px);
+  }
+
+  .sims-brand-info strong {
+    font-size: 13px;
+  }
+
+  .sims-hero h1 {
+    font-size: 34px;
+
+    letter-spacing: -1.9px;
+  }
+
+  .sims-hero-description {
+    font-size: 12px;
+  }
+
+  .sims-hero-points {
+    flex-direction: column;
+
+    align-items: flex-start;
+  }
+
+  .overview-card {
+    padding: 14px 9px;
+  }
+
+  .stat-icon {
+    width: 36px;
+    height: 36px;
+
+    font-size: 15px;
+  }
+
+  .stat-value {
+    font-size: 17px;
+  }
+
+  .overview-card span {
+    font-size: 8px;
+  }
+
+  .final-cta-content {
+    padding: 36px 20px 40px;
+  }
+
+  .final-cta-content h2 {
+    font-size: 30px;
+  }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .sims-home *,
+  .sims-home *::before,
+  .sims-home *::after {
+    animation: none !important;
+
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+
+    transform: none !important;
+  }
+}
+
+/* =========================================================
+   HIGH CONTRAST / FORCED COLORS
+========================================================= */
+
+@media (forced-colors: active) {
+  .sims-home button,
+  .sims-home a {
+    forced-color-adjust: auto;
+  }
+
+  .sims-brand-logo,
+  .feature-icon,
+  .module-icon,
+  .stat-icon {
+    border: 1px solid currentColor;
+  }
+}
+
+/* =========================================================
+   PRINT
+========================================================= */
+
+@media print {
+  .sims-navbar,
+  .sims-scroll-progress,
+  .sims-menu-toggle,
+  .sims-overlay,
+  .sims-mobile-panel,
+  .sims-back-to-top {
+    display: none !important;
+  }
+
+  .sims-home {
+    color: #000;
+    background: #fff;
+  }
+
+  .sims-section,
+  .sims-introduction,
+  .sims-final-cta {
+    padding: 35px 0;
+  }
+
+  .feature-card,
+  .module-card,
+  .role-card,
+  .academic-item {
+    break-inside: avoid;
+  }
+}
+
+
+/* =========================================================
+   HOMEPAGE REFINEMENT — TRUST / VALUE STRIP
+========================================================= */
+.home-proof-strip {
+  position: relative;
+  z-index: 25;
+  border-top: 1px solid rgba(226, 232, 240, .9);
+  border-bottom: 1px solid rgba(226, 232, 240, .9);
+  background: linear-gradient(180deg, #fbfdff 0%, #f6f9fd 100%);
+}
+
+.home-proof-grid {
+  display: grid;
+  grid-template-columns: 1.25fr repeat(3, 1fr);
+  align-items: stretch;
+}
+
+.home-proof-intro,
+.home-proof-item {
+  min-height: 112px;
+  padding: 22px 20px;
+}
+
+.home-proof-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  border-right: 1px solid var(--border);
+}
+
+.home-proof-kicker {
+  color: var(--primary);
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 1.3px;
+}
+
+.home-proof-intro strong {
+  max-width: 235px;
+  color: var(--navy);
+  font-size: 15px;
+  line-height: 1.25;
+  letter-spacing: -.35px;
+}
+
+.home-proof-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border-right: 1px solid var(--border);
+  transition: background var(--transition), transform var(--transition);
+}
+
+.home-proof-item:last-child {
+  border-right: 0;
+}
+
+.home-proof-item:hover {
+  background: rgba(255, 255, 255, .82);
+  transform: translateY(-2px);
+}
+
+.home-proof-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  flex: 0 0 34px;
+  place-items: center;
+  border: 1px solid rgba(37, 99, 235, .12);
+  border-radius: 10px;
+  color: var(--primary);
+  background: var(--primary-light);
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.home-proof-item div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.home-proof-item strong {
+  color: var(--navy);
+  font-size: 10px;
+  font-weight: 850;
+}
+
+.home-proof-item div span {
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+/* Slightly more premium hero proportions on wide screens. */
+@media (min-width: 1200px) {
+  .sims-hero {
+    min-height: 770px;
+  }
+
+  .sims-hero-grid {
+    gap: 86px;
+    padding-top: 102px;
+    padding-bottom: 108px;
+  }
+
+  .sims-hero h1 {
+    font-size: clamp(54px, 5.4vw, 82px);
+  }
+}
+
+@media (max-width: 980px) {
+  .home-proof-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .home-proof-intro {
+    grid-column: 1 / -1;
+    min-height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .home-proof-intro strong {
+    max-width: none;
+  }
+}
+
+@media (max-width: 620px) {
+  .home-proof-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-proof-intro,
+  .home-proof-item {
+    min-height: auto;
+    padding: 17px 4px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .home-proof-item:last-child {
+    border-bottom: 0;
+  }
+
+  .home-proof-intro strong {
+    font-size: 14px;
+  }
+}
+
+/* =========================================================
+   REFINED PRODUCT-LANDING-PAGE SYSTEM
+   Clearer type scale, calmer surfaces, and consistent rhythm.
+========================================================= */
+:root {
+  --primary: #2459d3;
+  --primary-dark: #1948b4;
+  --primary-light: #eef4ff;
+  --primary-soft: #dce8ff;
+  --navy: #101828;
+  --navy-light: #1d2939;
+  --slate: #475467;
+  --muted: #667085;
+  --surface: #f7f9fc;
+  --border: #e4e9f0;
+  --border-soft: rgba(16, 24, 40, .09);
+  --border-blue: rgba(36, 89, 211, .2);
+  --container: 1200px;
+  --nav-height: 76px;
+  --shadow-xs: 0 1px 2px rgba(16, 24, 40, .04);
+  --shadow-sm: 0 8px 24px rgba(16, 24, 40, .06);
+  --shadow-md: 0 16px 40px rgba(16, 24, 40, .09);
+  --shadow-lg: 0 24px 60px rgba(16, 24, 40, .12);
+}
+
+.sims-home {
+  color: var(--navy);
+  font-size: 15px;
+  line-height: 1.65;
+  background: #fff;
+}
+
+.sims-container {
+  width: min(var(--container), calc(100% - 64px));
+}
+
+/* Navigation: clean, quiet, and legible */
+.sims-navbar {
+  background: rgba(255, 255, 255, .92);
+  border-bottom: 1px solid rgba(228, 233, 240, .8);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+}
+
+.sims-navbar.is-scrolled {
+  box-shadow: 0 6px 24px rgba(16, 24, 40, .07);
+}
+
+.sims-nav button {
+  font-size: 13px;
+  font-weight: 600;
+  color: #475467;
+}
+
+.sims-brand-info strong { font-size: 14px; }
+.sims-brand-info small { font-size: 11px; }
+
+/* Hero: elevate the message and strengthen the CTA hierarchy */
+.sims-hero {
+  background-color: #f7faff;
+  background-image: linear-gradient(135deg, #f8fbff 0%, #f3f7ff 52%, #edf4ff 100%);
+}
+
+.sims-hero-grid {
+  gap: clamp(40px, 7vw, 88px);
+}
+
+.sims-hero h1 {
+  max-width: 760px;
+  font-size: clamp(42px, 5.4vw, 72px);
+  line-height: 1.04;
+  letter-spacing: -.055em;
+  font-weight: 760;
+}
+
+.sims-hero-description {
+  max-width: 600px;
+  color: #526176;
+  font-size: clamp(16px, 1.45vw, 18px);
+  line-height: 1.75;
+}
+
+.sims-pill {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .03em;
+}
+
+.sims-primary-button,
+.sims-outline-button,
+.cta-login-button,
+.cta-secondary-button {
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 650;
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+.sims-primary-button:hover,
+.cta-login-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(36, 89, 211, .2);
+}
+
+.sims-outline-button:hover,
+.cta-secondary-button:hover {
+  transform: translateY(-2px);
+}
+
+/* Consistent section rhythm and editorial type scale */
+.sims-section { padding: clamp(72px, 9vw, 112px) 0; }
+.section-heading { margin-bottom: clamp(36px, 5vw, 54px); }
+.section-eyebrow { font-size: 11px; letter-spacing: .11em; }
+.section-heading h2 {
+  margin: 12px 0 16px;
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.12;
+  letter-spacing: -.045em;
+  font-weight: 740;
+}
+.section-heading p,
+.section-heading-left p {
+  color: #667085;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+/* Feature and module cards: restrained borders, useful hover feedback */
+.features-grid { gap: 18px; }
+.feature-card,
+.module-card,
+.role-card {
+  border: 1px solid #e6eaf0;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, .025);
+  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+.feature-card:hover,
+.module-card:hover,
+.role-card:hover {
+  transform: translateY(-4px);
+  border-color: #cbd8f2;
+  box-shadow: 0 16px 34px rgba(16, 24, 40, .085);
+}
+
+.feature-icon,
+.module-icon,
+.role-icon {
+  border-radius: 14px;
+}
+
+.feature-card h3,
+.module-information h3,
+.role-card h3 {
+  color: #1d2939;
+  font-size: 16px;
+  line-height: 1.35;
+  font-weight: 680;
+  letter-spacing: -.015em;
+}
+
+.feature-card p,
+.module-information p,
+.role-card p {
+  color: #667085;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.module-category,
+.smart-card-category { font-size: 10px; letter-spacing: .08em; }
+.modules-grid { gap: 16px; }
+.module-card { min-height: 190px; padding: 22px; }
+
+/* Academic hierarchy and role panels */
+.academic-item,
+.academic-path { border-radius: 14px; }
+.academic-item-content strong { font-size: 15px; }
+.academic-item-content p { font-size: 13px; line-height: 1.65; }
+.roles-layout { gap: clamp(36px, 6vw, 72px); }
+.roles-grid { gap: 16px; }
+
+/* Stats and proof blocks */
+.overview-card,
+.home-proof-item,
+.home-proof-intro {
+  border-color: #e6eaf0;
+}
+.stat-value { letter-spacing: -.04em; }
+.home-proof-item strong { font-size: 13px; }
+.home-proof-item div span { font-size: 12px; line-height: 1.55; }
+
+/* Closing CTA and footer */
+.final-cta-card { border-radius: 24px; }
+.final-cta-content h2 {
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.12;
+  letter-spacing: -.045em;
+}
+.final-cta-content p { font-size: 15px; line-height: 1.75; }
+.sims-footer { font-size: 13px; }
+.footer-newsletter label { font-size: 13px; }
+
+/* Motion accessibility: keep interactions usable without animation */
+@media (prefers-reduced-motion: reduce) {
+  .sims-home *,
+  .sims-home *::before,
+  .sims-home *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .sims-container { width: min(var(--container), calc(100% - 40px)); }
+  .sims-hero h1 { font-size: clamp(38px, 9vw, 56px); }
+  .sims-hero-description { font-size: 16px; }
+  .sims-section { padding: 72px 0; }
+  .section-heading { margin-bottom: 34px; }
+  .section-heading p,
+  .section-heading-left p { font-size: 14px; }
+  .feature-card h3,
+  .module-information h3,
+  .role-card h3 { font-size: 15px; }
+  .feature-card p,
+  .module-information p,
+  .role-card p { font-size: 13px; }
+}
+
+@media (max-width: 480px) {
+  .sims-container { width: calc(100% - 32px); }
+  .sims-hero h1 { font-size: clamp(34px, 10vw, 46px); }
+  .sims-primary-button,
+  .sims-outline-button,
+  .cta-login-button,
+  .cta-secondary-button { min-height: 46px; padding-inline: 17px; }
+  .sims-section { padding: 60px 0; }
+  .section-heading h2 { font-size: 30px; }
+}
+
+/* =========================================================
+   COLOR ACCENTS & SIGNATURE FINISH
+========================================================= */
+:root {
+  --menu-blue: #3568e8;
+  --menu-cyan: #0891b2;
+  --menu-violet: #7c3aed;
+  --menu-amber: #d97706;
+  --menu-rose: #e11d48;
+}
+
+/* A more dimensional hero, with restrained color rather than flat blue. */
+.sims-hero {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 78% 22%, rgba(59, 130, 246, .12), transparent 30%),
+    radial-gradient(ellipse at 12% 88%, rgba(124, 58, 237, .08), transparent 28%),
+    linear-gradient(135deg, #fbfdff 0%, #f1f6ff 53%, #eef8ff 100%);
+}
+
+.sims-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(44vw, 560px);
+  aspect-ratio: 1;
+  top: 8%;
+  right: -10%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(76, 110, 245, .10), rgba(14, 165, 233, .045) 42%, transparent 70%);
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+/* Color-coded desktop menu states */
+.sims-nav button:not(.sims-login-button) {
+  --nav-accent: var(--menu-blue);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  transition: color 180ms ease, background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+.sims-nav button:not(.sims-login-button):nth-child(2) { --nav-accent: var(--menu-cyan); }
+.sims-nav button:not(.sims-login-button):nth-child(3) { --nav-accent: var(--menu-violet); }
+.sims-nav button:not(.sims-login-button):nth-child(4) { --nav-accent: var(--menu-amber); }
+.sims-nav button:not(.sims-login-button):nth-child(5) { --nav-accent: var(--menu-rose); }
+.sims-nav button:not(.sims-login-button):hover,
+.sims-nav button:not(.sims-login-button).is-active {
+  color: var(--nav-accent);
+  border-color: color-mix(in srgb, var(--nav-accent) 18%, transparent);
+  background: color-mix(in srgb, var(--nav-accent) 9%, white);
+}
+.sims-nav button:not(.sims-login-button).is-active::after {
+  width: 18px;
+  height: 3px;
+  bottom: 2px;
+  background: var(--nav-accent);
+}
+.sims-nav .sims-login-button {
+  border: 1px solid rgba(255, 255, 255, .5);
+  border-radius: 12px;
+  background: linear-gradient(115deg, #3867e8 0%, #6555e8 52%, #8154d8 100%);
+  box-shadow: 0 8px 20px rgba(80, 91, 210, .23);
+}
+.sims-nav .sims-login-button:hover {
+  background: linear-gradient(115deg, #2857d0 0%, #5142d0 55%, #7042c3 100%);
+  box-shadow: 0 12px 24px rgba(80, 91, 210, .28);
+}
+
+/* Color-coded mobile drawer: each destination gets a compact accent marker. */
+.mobile-panel-kicker {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 3px 9px;
+  margin-bottom: 6px;
+  border-radius: 999px;
+  color: #4f46e5;
+  background: #eef2ff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+.sims-mobile-panel {
+  background: linear-gradient(180deg, #fff 0%, #fbfcff 100%);
+}
+.mobile-panel-nav button {
+  --nav-accent: var(--menu-blue);
+  position: relative;
+  justify-content: flex-start;
+  gap: 13px;
+  min-height: 54px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+.mobile-panel-nav button:nth-child(2) { --nav-accent: var(--menu-cyan); }
+.mobile-panel-nav button:nth-child(3) { --nav-accent: var(--menu-violet); }
+.mobile-panel-nav button:nth-child(4) { --nav-accent: var(--menu-amber); }
+.mobile-panel-nav button:nth-child(5) { --nav-accent: var(--menu-rose); }
+.mobile-panel-nav button:hover,
+.mobile-panel-nav button.is-active {
+  color: var(--nav-accent);
+  border-color: color-mix(in srgb, var(--nav-accent) 17%, transparent);
+  background: color-mix(in srgb, var(--nav-accent) 8%, white);
+  box-shadow: 0 5px 14px color-mix(in srgb, var(--nav-accent) 8%, transparent);
+}
+.mobile-panel-nav .mobile-nav-number {
+  width: 29px;
+  height: 29px;
+  display: grid;
+  flex: 0 0 29px;
+  place-items: center;
+  border-radius: 9px;
+  color: var(--nav-accent);
+  background: color-mix(in srgb, var(--nav-accent) 11%, white);
+  font-size: 10px;
+  font-weight: 800;
+}
+.mobile-panel-nav button > span:nth-child(2) { flex: 1; }
+.mobile-panel-nav button i { color: var(--nav-accent); }
+.mobile-panel-login {
+  border-radius: 13px;
+  background: linear-gradient(115deg, #3867e8 0%, #6555e8 52%, #8154d8 100%);
+  box-shadow: 0 12px 24px rgba(80, 91, 210, .2);
+}
+.mobile-panel-close {
+  border-radius: 12px;
+  transition: transform 180ms ease, color 180ms ease, background 180ms ease;
+}
+.mobile-panel-close:hover { transform: rotate(90deg); }
+
+/* Distinct, coordinated color washes for key page cards. */
+.feature-card,
+.role-card,
+.overview-card,
+.module-card {
+  position: relative;
+  overflow: hidden;
+}
+.feature-card::after,
+.module-card::after,
+.role-card::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  opacity: .72;
+  background: linear-gradient(90deg, #3b82f6, #22c1c3, #8b5cf6);
+  transform: scaleX(.22);
+  transform-origin: left;
+  transition: transform 260ms ease, opacity 260ms ease;
+}
+.feature-card:hover::after,
+.module-card:hover::after,
+.role-card:hover::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.feature-card:nth-child(4n + 1) .feature-icon,
+.module-card:nth-child(4n + 1) .module-icon,
+.role-card:nth-child(4n + 1) .role-icon { color: #2459d3; background: #edf3ff; }
+.feature-card:nth-child(4n + 2) .feature-icon,
+.module-card:nth-child(4n + 2) .module-icon,
+.role-card:nth-child(4n + 2) .role-icon { color: #087e8b; background: #e8f8fa; }
+.feature-card:nth-child(4n + 3) .feature-icon,
+.module-card:nth-child(4n + 3) .module-icon,
+.role-card:nth-child(4n + 3) .role-icon { color: #6d3bd1; background: #f2edff; }
+.feature-card:nth-child(4n + 4) .feature-icon,
+.module-card:nth-child(4n + 4) .module-icon,
+.role-card:nth-child(4n + 4) .role-icon { color: #bd5b0b; background: #fff4e7; }
+
+/* Add visual separation between consecutive sections without heavy blocks. */
+.features-section,
+.roles-section {
+  background:
+    radial-gradient(ellipse at 3% 0%, rgba(59, 130, 246, .045), transparent 36%),
+    #f8faff;
+}
+.academic-section {
+  background:
+    radial-gradient(ellipse at 96% 45%, rgba(14, 165, 233, .07), transparent 32%),
+    linear-gradient(135deg, #fff 0%, #f8fbff 100%);
+}
+.modules-section {
+  background:
+    radial-gradient(ellipse at 88% 6%, rgba(124, 58, 237, .045), transparent 30%),
+    #fff;
+}
+
+.section-eyebrow-number {
+  display: inline-grid;
+  min-width: 27px;
+  height: 27px;
+  margin-right: 8px;
+  place-items: center;
+  border: 1px solid rgba(53, 104, 232, .14);
+  border-radius: 9px;
+  color: #365fd2;
+  background: #edf3ff;
+  font-size: 10px;
+  letter-spacing: 0;
+}
+
+/* Give the final invitation a more memorable brand gradient. */
+.final-cta-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .18);
+  background: linear-gradient(118deg, #173d91 0%, #365ed2 48%, #6748bd 100%);
+  box-shadow: 0 26px 65px rgba(46, 73, 166, .2);
+}
+.final-cta-card::after {
+  content: "";
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  top: -230px;
+  right: -70px;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 50%;
+  box-shadow: 0 0 0 34px rgba(255, 255, 255, .035), 0 0 0 70px rgba(255, 255, 255, .025);
+  pointer-events: none;
+}
+
+@media (max-width: 980px) {
+  .sims-nav button:not(.sims-login-button) { padding-inline: 9px; }
+}
+
+@media (max-width: 760px) {
+  .sims-hero::after { width: 76vw; top: 12%; right: -33%; }
+  .sims-mobile-panel { border-left: 1px solid rgba(255, 255, 255, .6); }
+  .final-cta-card::after { width: 240px; height: 240px; top: -160px; right: -100px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feature-card::after,
+  .module-card::after,
+  .role-card::after { transition: none; }
+}
+
+
+/* Keep the graduation group photo's full panoramic composition visible. */
+.sims-image-frame {
+  height: auto;
+  aspect-ratio: 1280 / 591;
+}
+
+.sims-campus-image {
+  object-fit: cover;
+  object-position: center;
+}
+
+.sims-image-frame:hover .sims-campus-image {
+  transform: scale(1.02);
+}
+
+
+/* =========================================================
+   HOMEPAGE REFRESH — reference-inspired marketplace layout
+========================================================= */
+.sims-home {
+  --primary: #2359c5;
+  --primary-dark: #173f92;
+  --primary-light: #edf3ff;
+  --green: #65a92e;
+  --green-dark: #4f8f22;
+  --navy: #1d2734;
+  --slate: #4f5c6d;
+  --muted: #687586;
+  --surface: #f5f6f9;
+  --container: 1420px;
+}
+
+.sims-navbar {
+  top: 0;
+  border-bottom: 1px solid #e3e6eb;
+  background: #fff;
+  box-shadow: 0 4px 18px rgba(20, 30, 45, 0.035);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.sims-navbar.is-scrolled {
+  background: #fff;
+  box-shadow: 0 8px 26px rgba(20, 30, 45, 0.09);
+}
+
+.sims-announcement-bar {
+  border-bottom: 2px solid #68aa34;
+  background: #171a1f;
+  color: #f5f7fa;
+}
+
+.announcement-inner {
+  min-height: 37px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.015em;
+}
+
+.announcement-inner > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.announcement-inner > span i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #72bd3f;
+  box-shadow: 0 0 0 4px rgba(114, 189, 63, 0.15);
+}
+
+.announcement-inner > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 17px;
+  border: 1px solid #87d34f;
+  border-radius: 5px;
+  background: #8ce050;
+  color: #13200e;
+  font-size: 11px;
+  font-weight: 800;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.announcement-inner > button:hover {
+  transform: translateY(-1px);
+  background: #a0ef6a;
+}
+
+.announcement-inner > button b { font-size: 14px; }
+
+.sims-navbar-inner {
+  min-height: 70px;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.sims-brand { gap: 11px; }
+
+.sims-brand-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #2d67d2, #173f92);
+  box-shadow: 0 6px 16px rgba(35, 89, 197, 0.22);
+}
+
+.sims-brand-logo span {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+.sims-brand-info { gap: 1px; }
+.sims-brand-info strong { font-size: 18px; letter-spacing: -0.5px; }
+.sims-brand-info small { font-size: 9px; }
+
+.sims-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.sims-header-search {
+  display: inline-flex;
+  min-width: 194px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid #e2e6ed;
+  border-radius: 7px;
+  background: #fbfcfe;
+  color: #7a8492;
+  font-size: 11px;
+  text-align: left;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.sims-header-search:hover {
+  border-color: #c5d3ee;
+  background: #f5f8ff;
+}
+
+.sims-header-search > span:first-child { color: #4d5b6d; font-size: 18px; line-height: 1; }
+.sims-header-search > span:nth-child(2) { flex: 1; }
+.sims-header-search kbd {
+  padding: 2px 5px;
+  border: 1px solid #e1e5eb;
+  border-radius: 4px;
+  background: white;
+  color: #98a1ae;
+  font: inherit;
+}
+
+.sims-navbar .sims-login-button {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0 17px;
+  border-radius: 6px;
+  background: #2359c5;
+  color: white;
+  box-shadow: none;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.sims-navbar .sims-login-button:hover {
+  transform: translateY(-1px);
+  background: #173f92;
+  color: white;
+}
+
+.sims-category-strip {
+  border-top: 1px solid #f0f1f4;
+  background: #fbfbfc;
+}
+
+.sims-category-inner {
+  min-height: 43px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.category-strip-label {
+  flex-shrink: 0;
+  color: #8a94a2;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.sims-category-inner .sims-nav {
+  display: flex;
+  flex: 1;
+  align-items: stretch;
+  align-self: stretch;
+  gap: 3px;
+}
+
+.sims-category-inner .sims-nav button {
+  min-height: 43px;
+  padding: 0 17px;
+  border-radius: 0;
+  color: #526071;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.sims-category-inner .sims-nav button:hover {
+  background: #f3f5f8;
+  color: #1f4f9f;
+}
+
+.sims-category-inner .sims-nav button.is-active {
+  border-bottom: 3px solid #70b640;
+  background: transparent;
+  color: #1d2734;
+}
+
+.sims-category-inner .sims-nav button.is-active::after { display: none; }
+
+.category-strip-note {
+  flex-shrink: 0;
+  color: #8b95a3;
+  font-size: 10px;
+}
+
+.sims-hero {
+  min-height: 515px;
+  background:
+    radial-gradient(circle at 88% 45%, rgba(80, 119, 191, 0.09), transparent 30%),
+    linear-gradient(105deg, #f4f6fa 0%, #f2f4f8 53%, #edf0f6 100%);
+}
+
+.sims-hero-grid {
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  align-items: center;
+  gap: 42px;
+  padding: 40px 0 44px;
+}
+
+.hero-grid-lines {
+  opacity: 0.12;
+  background-size: 54px 54px;
+}
+
+.hero-orb.orb-one { opacity: 0.55; }
+.hero-orb.orb-two { opacity: 0.25; }
+.hero-orb.orb-three { display: none; }
+
+.sims-hero-content { max-width: 650px; }
+
+.sims-pill {
+  padding: 7px 11px;
+  border-color: #dde5f1;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: none;
+  font-size: 9px;
+  letter-spacing: 0.09em;
+}
+
+.sims-hero h1 {
+  max-width: 670px;
+  margin-top: 18px;
+  font-size: clamp(40px, 4.2vw, 62px);
+  line-height: 1.04;
+  letter-spacing: -3.5px;
+}
+
+.sims-hero h1 span {
+  margin-top: 4px;
+  background: linear-gradient(100deg, #1d2734 0%, #344764 70%, #496992 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sims-hero-description {
+  max-width: 600px;
+  margin-top: 18px;
+  color: #586577;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.sims-hero-search {
+  display: flex;
+  min-height: 65px;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 8px 9px 8px 16px;
+  border: 1px solid #e1e5eb;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 12px 25px rgba(32, 47, 68, 0.09);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.sims-hero-search:focus-within {
+  border-color: #b6c9e8;
+  box-shadow: 0 14px 28px rgba(32, 47, 68, 0.13), 0 0 0 3px rgba(35, 89, 197, 0.08);
+}
+
+.hero-search-icon { color: #788596; font-size: 23px; line-height: 1; }
+
+.sims-hero-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #303c4c;
+  font-size: 12px;
+}
+
+.sims-hero-search input::placeholder { color: #9aa3b0; }
+
+.sims-hero-search > button {
+  display: inline-flex;
+  min-height: 44px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 6px;
+  background: #68a831;
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.sims-hero-search > button:hover { transform: translateY(-1px); background: #518b23; }
+.sims-hero-search > button span { font-size: 16px; }
+
+.sims-hero-actions { gap: 10px; margin-top: 17px; }
+.sims-hero-actions .sims-primary-button,
+.sims-hero-actions .sims-outline-button { min-height: 42px; padding: 0 16px; border-radius: 7px; font-size: 11px; }
+.sims-hero-actions .sims-primary-button { background: #2359c5; box-shadow: 0 7px 17px rgba(35, 89, 197, 0.18); }
+.sims-hero-actions .sims-outline-button { border-color: #d9dfe8; background: rgba(255,255,255,0.6); }
+
+.sims-hero-points {
+  gap: 9px 18px;
+  margin-top: 19px;
+  font-size: 10px;
+}
+
+.sims-hero-visual { min-height: 410px; }
+.visual-glow { top: 6px; right: 0; width: 300px; height: 300px; opacity: 0.7; }
+
+.sims-image-frame {
+  top: 16px;
+  right: 4px;
+  width: min(100%, 620px);
+  height: 345px;
+  border: 0;
+  border-radius: 16px;
+  background: #dde4ec;
+  box-shadow: 0 23px 48px rgba(29, 39, 52, 0.17);
+  transform: rotate(0deg);
+}
+
+.sims-image-frame:hover { transform: translateY(-3px); box-shadow: 0 29px 58px rgba(29, 39, 52, 0.2); }
+.sims-campus-image { object-position: center 54%; }
+
+.sims-image-overlay {
+  background: linear-gradient(180deg, rgba(14, 24, 39, 0.02), transparent 48%, rgba(13, 22, 35, 0.72) 100%);
+}
+
+.sims-campus-caption {
+  left: 16px;
+  right: 16px;
+  bottom: 15px;
+  padding: 11px 12px;
+  border-radius: 10px;
+}
+
+.hero-status-card { right: -9px; bottom: 32px; padding: 10px 12px; }
+.hero-status-card small { font-size: 7px; }
+.hero-status-card strong { font-size: 9px; }
+.student-floating-card { left: -18px; bottom: 95px; padding: 9px 11px; }
+
+.home-proof-strip {
+  border-top: 1px solid #e8ebf0;
+  border-bottom: 1px solid #e8ebf0;
+  background: #fff;
+}
+
+.home-proof-grid { gap: 17px; padding-top: 16px; padding-bottom: 16px; }
+.home-proof-icon { background: #f0f5ff; color: #2359c5; }
+
+/* A clear active/hover treatment keeps the long landing page navigable. */
+.sims-navbar button:focus-visible,
+.sims-mobile-panel button:focus-visible,
+.sims-home input:focus-visible {
+  outline-color: rgba(35, 89, 197, 0.36);
+}
+
+@media (max-width: 1150px) {
+  .sims-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding: 42px 0 55px;
+  }
+  .sims-hero-content { max-width: 800px; }
+  .sims-hero-visual { width: min(100%, 690px); min-height: 415px; margin-inline: auto; }
+  .sims-image-frame { right: 0; }
+  .category-strip-note { display: none; }
+}
+
+@media (max-width: 850px) {
+  .sims-category-strip { display: none; }
+  .sims-header-actions { margin-left: auto; }
+  .sims-header-search { min-width: auto; }
+  .sims-header-search > span:nth-child(2),
+  .sims-header-search kbd { display: none; }
+  .sims-menu-toggle { margin-left: 2px; }
+  .sims-navbar-inner { min-height: 66px; }
+}
+
+@media (max-width: 680px) {
+  .announcement-inner { min-height: 34px; justify-content: space-between; gap: 8px; font-size: 8px; }
+  .announcement-inner > span { max-width: calc(100% - 100px); line-height: 1.35; }
+  .announcement-inner > span i { flex: 0 0 7px; }
+  .announcement-inner > button { padding: 6px 9px; font-size: 9px; white-space: nowrap; }
+  .sims-navbar-inner { min-height: 62px; gap: 8px; }
+  .sims-brand { gap: 8px; }
+  .sims-brand-logo { width: 36px; height: 36px; }
+  .sims-brand-info strong { font-size: 15px; }
+  .sims-header-actions { gap: 7px; }
+  .sims-header-search { width: 34px; height: 34px; justify-content: center; padding: 0; }
+  .sims-header-search > span:first-child { font-size: 20px; }
+  .sims-navbar .sims-login-button { min-height: 34px; gap: 4px; padding: 0 10px; font-size: 10px; }
+  .sims-menu-toggle { width: 36px; height: 36px; border-radius: 8px; }
+  .sims-hero { min-height: auto; }
+  .sims-hero-grid { padding: 43px 0 49px; gap: 26px; }
+  .sims-hero h1 { max-width: 580px; margin-top: 15px; font-size: clamp(37px, 10vw, 54px); line-height: 1.02; letter-spacing: -2.6px; }
+  .sims-hero-description { margin-top: 14px; font-size: 12px; line-height: 1.7; }
+  .sims-hero-search { min-height: 56px; gap: 8px; margin-top: 18px; padding: 6px 6px 6px 11px; }
+  .sims-hero-search input { font-size: 10px; }
+  .sims-hero-search > button { min-height: 40px; gap: 5px; padding: 0 11px; font-size: 10px; }
+  .hero-search-icon { font-size: 20px; }
+  .sims-hero-actions { flex-direction: row; align-items: center; margin-top: 14px; }
+  .sims-hero-actions .sims-primary-button,
+  .sims-hero-actions .sims-outline-button { width: auto; min-height: 40px; }
+  .sims-hero-points { gap: 8px 13px; margin-top: 15px; font-size: 8px; }
+  .sims-hero-visual { min-height: 292px; }
+  .sims-image-frame { position: absolute; top: 4px; right: 0; width: 100%; height: 240px; border-radius: 13px; }
+  .sims-campus-caption { left: 10px; right: 10px; bottom: 9px; padding: 8px 9px; }
+  .caption-symbol { width: 31px; height: 31px; }
+  .sims-campus-caption strong { font-size: 10px; }
+  .sims-campus-caption span { font-size: 8px; }
+  .hero-status-card { right: -2px; bottom: 4px; }
+  .student-floating-card { left: -3px; bottom: 18px; }
+  .home-proof-grid { grid-template-columns: 1fr 1fr; padding-top: 13px; padding-bottom: 13px; }
+  .home-proof-intro { grid-column: 1 / -1; }
+}
+
+@media (max-width: 420px) {
+  .announcement-inner > span { font-size: 7px; letter-spacing: 0; }
+  .sims-brand-info small { display: none; }
+  .sims-navbar .sims-login-button { display: none; }
+  .sims-hero h1 { font-size: clamp(34px, 10.5vw, 43px); }
+  .sims-hero-search > button { padding: 0 8px; }
+  .sims-hero-actions { align-items: stretch; flex-direction: column; }
+  .sims-hero-actions .sims-primary-button,
+  .sims-hero-actions .sims-outline-button { width: 100%; }
+  .home-proof-grid { grid-template-columns: 1fr; }
+}
+
+
+.sims-home main section[id] { scroll-margin-top: 156px; }
+@media (max-width: 850px) {
+  .sims-home main section[id] { scroll-margin-top: 104px; }
+}
+
+
+/* =========================================================
+   SIMS PUBLIC HOMEPAGE — CHARCOAL & WARM GOLD THEME
+   Inspired by the reference site's premium editorial mood;
+   retains SIMS identity, content and navigation.
+========================================================= */
+.sims-home {
+  --primary: #c6a764;
+  --primary-dark: #a88748;
+  --primary-light: rgba(217, 189, 130, .12);
+  --primary-soft: rgba(217, 189, 130, .2);
+  --sky: #e3cb96;
+  --green: #9bb58b;
+  --purple: #c7a9d4;
+  --orange: #dbad6f;
+  --red: #cd827d;
+  --navy: #f3ecdf;
+  --navy-light: #e6ddce;
+  --slate: #d3cabb;
+  --muted: #a59c8d;
+  --muted-light: #847c70;
+  --white: #0a0908;
+  --surface: #14120f;
+  --surface-dark: #1e1a14;
+  --surface-blue: #191610;
+  --border: rgba(220, 194, 143, .2);
+  --border-soft: rgba(220, 194, 143, .14);
+  --border-blue: rgba(220, 194, 143, .2);
+  --shadow-xs: 0 4px 14px rgba(0,0,0,.18);
+  --shadow-sm: 0 10px 30px rgba(0,0,0,.22);
+  --shadow-md: 0 20px 50px rgba(0,0,0,.3);
+  --shadow-lg: 0 30px 75px rgba(0,0,0,.36);
+  --shadow-xl: 0 40px 100px rgba(0,0,0,.42);
+  color: #f3ecdf;
+  background: #080807;
+  font-family: 'DM Sans', Inter, ui-sans-serif, system-ui, sans-serif;
+}
+.sims-home :is(h1,h2,h3,h4,.section-title) { color: #f1dfb7; font-family: 'Playfair Display', Georgia, serif; }
+.sims-home :is(p,.section-description) { color: #b9af9f; }
+.sims-home .sims-navbar { border-bottom-color: rgba(220,194,143,.18); background: rgba(9,8,7,.88); }
+.sims-home .sims-navbar.is-scrolled { border-bottom-color: rgba(220,194,143,.24); background: rgba(9,8,7,.97); box-shadow: 0 10px 30px rgba(0,0,0,.34); }
+.sims-home .sims-brand-info :is(strong,small) { color: #f1dfb7; }
+.sims-home .sims-brand-logo { background: linear-gradient(135deg,#d9bd82,#a88748); box-shadow: 0 9px 23px rgba(190,155,88,.22); }
+.sims-home .sims-announcement-bar { color: #ead8ad; background: #17140f; border-bottom: 1px solid rgba(220,194,143,.14); }
+.sims-home .sims-announcement-bar button { color: #f0d9a8; }
+.sims-home .sims-category-strip { background: #100f0d; border-bottom: 1px solid rgba(220,194,143,.16); }
+.sims-home .category-strip-label,.sims-home .category-strip-note { color: #998e7d; }
+.sims-home .sims-category-inner .sims-nav button { color: #d4c9b6; }
+.sims-home .sims-category-inner .sims-nav button:hover,
+.sims-home .sims-category-inner .sims-nav button.is-active { color: #f0d9a8; background: rgba(217,189,130,.1); }
+.sims-home .sims-category-inner .sims-nav button.is-active::after { background: #d9bd82; }
+.sims-home .sims-hero { color: #f3ecdf; background: radial-gradient(ellipse at 78% 42%, rgba(172,137,74,.14), transparent 36%), linear-gradient(180deg,#0b0a08,#080807); }
+.sims-home .hero-grid-lines { opacity: .11; }
+.sims-home .hero-orb { opacity: .18; background: #b99a60; }
+.sims-home .sims-pill { color: #e7d4a8; border-color: rgba(220,194,143,.3); background: rgba(217,189,130,.08); }
+.sims-home .sims-pill-dot,.sims-home .sims-pill-dot::after { background: #d9bd82; }
+.sims-home .sims-hero h1 { color: #f4ead7; }
+.sims-home .sims-hero h1 span { color: #d9bd82; background: none; -webkit-text-fill-color: #d9bd82; }
+.sims-home .sims-hero-description { color: #b9af9f; }
+.sims-home .sims-hero-search { border-color: rgba(220,194,143,.25); background: #14120f; box-shadow: 0 14px 36px rgba(0,0,0,.28); }
+.sims-home .sims-hero-search input { color: #f3ecdf; }
+.sims-home .sims-hero-search input::placeholder { color: #857c6e; }
+.sims-home .sims-hero-search > button,.sims-home .sims-primary-button,.sims-home .sims-navbar .sims-login-button { color: #17130c; background: linear-gradient(135deg,#e1c990,#ad8b4d); box-shadow: 0 9px 25px rgba(183,147,77,.18); }
+.sims-home .sims-hero-search > button:hover,.sims-home .sims-primary-button:hover,.sims-home .sims-navbar .sims-login-button:hover { color: #17130c; background: linear-gradient(135deg,#f0d9a8,#c2a265); }
+.sims-home .sims-outline-button { color: #e9d8b5; border-color: rgba(220,194,143,.35); background: rgba(255,255,255,.025); }
+.sims-home .sims-outline-button:hover { color: #f0d9a8; border-color: #d9bd82; background: rgba(217,189,130,.08); }
+.sims-home .sims-hero-points { color: #a59c8d; }
+.sims-home .sims-image-frame { border-color: rgba(220,194,143,.3); background: #171511; box-shadow: 0 30px 75px rgba(0,0,0,.42); }
+.sims-home .sims-image-overlay { background: linear-gradient(180deg,transparent 45%,rgba(5,5,4,.85)); }
+.sims-home .sims-campus-caption,.sims-home .hero-status-card,.sims-home .student-floating-card { border-color: rgba(220,194,143,.22); color: #eee2ca; background: rgba(20,18,15,.92); box-shadow: 0 15px 38px rgba(0,0,0,.35); backdrop-filter: blur(14px); }
+.sims-home .sims-campus-caption :is(strong,span),.sims-home .hero-status-card :is(strong,small),.sims-home .student-floating-card :is(strong,small) { color: #eee2ca; }
+.sims-home .home-proof-strip { border-block: 1px solid rgba(220,194,143,.15); background: #100f0d; }
+.sims-home .home-proof-icon { color: #d9bd82; }
+.sims-home .sims-overview,.sims-home .sims-introduction,.sims-home .sims-section { color: #f3ecdf; background: #0b0a08; }
+.sims-home .sims-introduction,.sims-home .academic-section,.sims-home .modules-section { background: #100f0d; }
+.sims-home .section-eyebrow,.sims-home .section-eyebrow-number,.sims-home .section-kicker { color: #c9ad73; }
+.sims-home .feature-card,.sims-home .module-card,.sims-home .role-card,.sims-home .academic-item,.sims-home .final-cta-card { border-color: rgba(220,194,143,.2); color: #eee5d6; background: linear-gradient(145deg,#1b1813,#11100e); box-shadow: 0 14px 35px rgba(0,0,0,.24); }
+.sims-home .feature-card:hover,.sims-home .module-card:hover,.sims-home .role-card:hover,.sims-home .academic-item:hover { border-color: rgba(220,194,143,.42); background: linear-gradient(145deg,#241f17,#15130f); box-shadow: 0 22px 48px rgba(0,0,0,.34); }
+.sims-home :is(.feature-card,.module-card,.role-card,.academic-item) :is(h3,strong) { color: #f0dfb8; }
+.sims-home :is(.feature-card,.module-card,.role-card,.academic-item) p { color: #a99f90; }
+.sims-home :is(.feature-icon,.module-icon,.role-icon,.academic-number) { color: #e2c98f; border-color: rgba(220,194,143,.23); background: rgba(217,189,130,.1); }
+.sims-home .academic-path { color: #d9bd82; }
+.sims-home .academic-line { background: rgba(220,194,143,.3); }
+.sims-home .sims-final-cta { background: radial-gradient(ellipse at 50% 50%,rgba(172,137,74,.14),transparent 60%),#080807; }
+.sims-home .final-cta-card { border-color: rgba(220,194,143,.28); background: linear-gradient(145deg,#211c14,#12100d); }
+.sims-home .sims-footer { color: #a59c8d; border-top: 1px solid rgba(220,194,143,.16); background: #080807; }
+.sims-home .sims-scroll-progress { background: linear-gradient(90deg,#a88748,#f0d9a8); box-shadow: 0 0 12px rgba(217,189,130,.4); }
+.sims-home .sims-back-to-top { color: #17130c; border-color: #d9bd82; background: linear-gradient(135deg,#e1c990,#ad8b4d); }
+.sims-home :is(button,a,input):focus-visible { outline-color: rgba(240,217,168,.65); }
+
+/* Final card pass: include the overview tiles and security callout, which
+   were outside the feature/module/role card selectors above. */
+.sims-home .overview-grid { gap: 12px; padding-block: 16px; }
+.sims-home .overview-card { min-width: 0; border: 1px solid rgba(220,194,143,.18); border-radius: 12px; background: linear-gradient(145deg,#1b1813,#11100e); box-shadow: 0 10px 26px rgba(0,0,0,.2); }
+.sims-home .overview-card:hover { background: linear-gradient(145deg,#241f17,#15130f); }
+.sims-home .overview-card :is(.stat-value,span) { color: #f0dfb8; }
+.sims-home .overview-card small { color: #a99f90; }
+.sims-home .stat-icon { color: #e2c98f; border: 1px solid rgba(220,194,143,.2); background: rgba(217,189,130,.1); }
+.sims-home .security-box { border-color: rgba(220,194,143,.24); border-radius: 12px; color: #eee5d6; background: linear-gradient(145deg,#211c14,#12100d); box-shadow: 0 12px 30px rgba(0,0,0,.25); }
+.sims-home .security-box strong { color: #f0dfb8; }
+.sims-home .security-box span { color: #a99f90; }
+.sims-home .security-icon { color: #e2c98f; border: 1px solid rgba(220,194,143,.2); background: rgba(217,189,130,.1); }
+.sims-home .home-proof-strip { border-color: rgba(220,194,143,.16); background: #100f0d; }
+.sims-home .home-proof-intro,.sims-home .home-proof-item { border-color: rgba(220,194,143,.15); }
+.sims-home .home-proof-item:hover { background: rgba(217,189,130,.06); }
+.sims-home .home-proof-intro strong,.sims-home .home-proof-item strong { color: #f0dfb8; }
+.sims-home .home-proof-item div span { color: #a99f90; }
+.sims-home .smart-card-category,.sims-home .module-category { color: #c9ad73; }
+.sims-home .card-action { color: #e2c98f; }
+
+/* Refined footer: deep teal-charcoal base, subtle gold light, legible links. */
+.sims-home .sims-footer {
+  padding-top: 66px;
+  color: #b9af9f;
+  border-top: 1px solid rgba(220,194,143,.2);
+  background: radial-gradient(ellipse at 50% 0%,rgba(172,137,74,.13),transparent 48%), linear-gradient(180deg,#12100d 0%,#090807 70%);
+}
+.sims-home .footer-glow { background: radial-gradient(circle,rgba(201,173,115,.18),transparent 70%); }
+.sims-home .footer-top,.sims-home .footer-bottom { border-color: rgba(220,194,143,.18); }
+.sims-home .footer-logo { color: #17130c; border: 1px solid rgba(240,217,168,.5); background: linear-gradient(135deg,#e1c990,#a88748); box-shadow: 0 12px 28px rgba(183,147,77,.18); }
+.sims-home .footer-brand-text strong,.sims-home .footer-column h4 { color: #f0dfb8; }
+.sims-home .footer-brand-text span { color: #d9bd82; }
+.sims-home .footer-brand-text small,.sims-home .footer-bottom,.sims-home .footer-tags { color: #958b7b; }
+.sims-home .footer-newsletter label { color: #e4d8c2; }
+.sims-home .newsletter-field { border-color: rgba(220,194,143,.24); border-radius: 11px; background: rgba(255,255,255,.035); }
+.sims-home .newsletter-field:focus-within { border-color: rgba(217,189,130,.7); box-shadow: 0 0 0 3px rgba(217,189,130,.1); }
+.sims-home .newsletter-field input { color: #f3ecdf; }
+.sims-home .newsletter-field input::placeholder { color: #8f8677; }
+.sims-home .newsletter-field button { color: #17130c; border-radius: 8px; background: linear-gradient(135deg,#e1c990,#ad8b4d); }
+.sims-home .newsletter-field button:hover { background: linear-gradient(135deg,#f0d9a8,#c2a265); box-shadow: 0 8px 18px rgba(183,147,77,.2); }
+.sims-home .footer-column button,.sims-home .footer-contact span { color: #b9af9f; }
+.sims-home .footer-column button:hover,.sims-home .footer-contact span:hover { color: #f0d9a8; }
+.sims-home .footer-socials button { color: #e6d6b7; border-color: rgba(220,194,143,.22); background: rgba(255,255,255,.035); }
+.sims-home .footer-socials button:hover { color: #17130c; border-color: #d9bd82; background: linear-gradient(135deg,#e1c990,#ad8b4d); box-shadow: 0 8px 18px rgba(183,147,77,.2); }
+@media (max-width: 760px) {
+  .sims-home .overview-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+  .sims-home .overview-card { padding: 16px 12px; border-right: 1px solid rgba(220,194,143,.18); }
+  .sims-home .sims-footer { padding-top: 48px; }
+}
+@media (max-width: 420px) {
+  .sims-home .overview-grid { grid-template-columns: 1fr; }
+}
+
+
+/* High-priority homepage correction: visibly replace legacy white cards and
+   the nearly-black footer with the reference-matched teal/gold surfaces. */
+.sims-home :is(.feature-card,.module-card,.role-card,.academic-item,.overview-card,.security-box,.final-cta-card) {
+  border: 1px solid rgba(225, 199, 143, .34) !important;
+  color: #f1f4ec !important;
+  background: linear-gradient(145deg, #1d5660 0%, #14434d 56%, #103740 100%) !important;
+  box-shadow: 0 15px 36px rgba(2, 24, 29, .34), inset 0 1px rgba(255,255,255,.045) !important;
+}
+.sims-home :is(.feature-card,.module-card,.role-card,.academic-item,.overview-card,.security-box,.final-cta-card):hover {
+  border-color: rgba(243, 218, 166, .62) !important;
+  background: linear-gradient(145deg, #24616b 0%, #174b55 58%, #123e48 100%) !important;
+  box-shadow: 0 21px 45px rgba(1, 22, 27, .42), inset 0 1px rgba(255,255,255,.06) !important;
+}
+.sims-home :is(.feature-card,.module-card,.role-card,.academic-item,.overview-card,.security-box,.final-cta-card) :is(h3,strong,.stat-value) { color: #f3dfb3 !important; }
+.sims-home :is(.feature-card,.module-card,.role-card,.academic-item,.overview-card,.security-box,.final-cta-card) p,
+.sims-home .overview-card :is(span,small),.sims-home .security-box span { color: #d3e2df !important; }
+.sims-home :is(.feature-icon,.module-icon,.role-icon,.academic-number,.stat-icon,.security-icon) { color: #f1d49a !important; border-color: rgba(239,215,167,.35) !important; background: rgba(7,42,49,.38) !important; }
+.sims-home .feature-card::after,.sims-home .module-card::after,.sims-home .role-card::after { background: linear-gradient(90deg,#f0d9a8,#c39d55) !important; }
+.sims-home .sims-footer {
+  color: #d2e1df !important;
+  border-top: 2px solid rgba(225,199,143,.55) !important;
+  background: radial-gradient(ellipse at 50% 0%,rgba(217,189,130,.17),transparent 44%), linear-gradient(135deg,#104b56 0%,#0d3c46 48%,#092f38 100%) !important;
+}
+.sims-home .footer-glow { background: radial-gradient(circle,rgba(229,198,131,.25),transparent 72%) !important; }
+.sims-home .footer-top,.sims-home .footer-bottom { border-color: rgba(220,194,143,.27) !important; }
+.sims-home .footer-brand-text strong,.sims-home .footer-column h4 { color: #fff0cf !important; }
+.sims-home .footer-brand-text span { color: #e8ca88 !important; }
+.sims-home .footer-brand-text small,.sims-home .footer-bottom,.sims-home .footer-tags { color: #aac2c1 !important; }
+.sims-home .footer-newsletter label { color: #e2eeee !important; }
+.sims-home .newsletter-field { border-color: rgba(221,239,237,.28) !important; background: rgba(3,35,42,.42) !important; }
+.sims-home .newsletter-field input { color: #f4f7ef !important; }
+.sims-home .newsletter-field input::placeholder { color: #aac2c1 !important; }
+.sims-home .newsletter-field button,.sims-home .footer-socials button:hover { color: #172d2d !important; border-color: #e3c787 !important; background: linear-gradient(135deg,#f0d9a8,#c39d55) !important; }
+.sims-home .footer-column button,.sims-home .footer-contact span { color: #c2d5d3 !important; }
+.sims-home .footer-column button:hover,.sims-home .footer-contact span:hover { color: #f4dfae !important; }
+.sims-home .footer-socials button { color: #e9d9b8 !important; border-color: rgba(221,199,150,.32) !important; background: rgba(3,35,42,.38) !important; }
+/* =========================================================
+   HOMEPAGE COLOR REFRESH — NAVY, TEAL & SOFT NEUTRALS
+   Scoped to the public landing page; color declarations only.
+========================================================= */
+.sims-home {
+  --primary: #0f766e;
+  --primary-dark: #115e59;
+  --primary-light: #ecfdf5;
+  --primary-soft: #ccfbf1;
+  --sky: #0891b2;
+  --green: #15803d;
+  --purple: #6d5bd0;
+  --orange: #c47b27;
+  --red: #b54747;
+  --navy: #142b43;
+  --navy-light: #243f5a;
+  --slate: #425b73;
+  --muted: #657b91;
+  --muted-light: #8295a8;
+  --white: #ffffff;
+  --surface: #ffffff;
+  --surface-dark: #f2f6f9;
+  --surface-blue: #f2f8fb;
+  --border: #dbe5ec;
+  --border-soft: rgba(20, 43, 67, .10);
+  --border-blue: rgba(15, 118, 110, .18);
+  --shadow-xs: 0 4px 14px rgba(20, 43, 67, .04);
+  --shadow-sm: 0 10px 30px rgba(20, 43, 67, .07);
+  --shadow-md: 0 20px 50px rgba(20, 43, 67, .10);
+  --shadow-lg: 0 30px 75px rgba(20, 43, 67, .14);
+  --shadow-xl: 0 40px 100px rgba(20, 43, 67, .18);
+  color: #142b43 !important;
+  background: #f7f9fb !important;
+}
+.sims-home :is(h1, h2, h3, h4, .section-title) { color: #142b43 !important; }
+.sims-home :is(p, .section-description) { color: #657b91 !important; }
+.sims-home .sims-navbar { border-bottom-color: rgba(219, 229, 236, .88); background: rgba(255, 255, 255, .94); }
+.sims-home .sims-navbar.is-scrolled { border-bottom-color: #dbe5ec; background: rgba(255, 255, 255, .98); box-shadow: 0 10px 30px rgba(20, 43, 67, .08); }
+.sims-home .sims-brand-info :is(strong, small) { color: #142b43; }
+.sims-home .sims-brand-info small { color: #657b91; }
+.sims-home .sims-brand-logo { background: linear-gradient(135deg, #0f766e, #115e59); box-shadow: 0 9px 23px rgba(15, 118, 110, .22); }
+.sims-home .sims-announcement-bar { color: #24465b; background: #eff6f8; border-bottom-color: #dbe5ec; }
+.sims-home .sims-announcement-bar button { color: #0f766e; }
+.sims-home .sims-category-strip { background: #ffffff; border-bottom-color: #e5edf2; }
+.sims-home .category-strip-label, .sims-home .category-strip-note { color: #657b91; }
+.sims-home .sims-category-inner .sims-nav button { color: #425b73; }
+.sims-home .sims-category-inner .sims-nav button:hover,
+.sims-home .sims-category-inner .sims-nav button.is-active { color: #0f766e; background: #ecfdf5; }
+.sims-home .sims-category-inner .sims-nav button.is-active::after { background: #0f766e; }
+.sims-home .sims-hero { color: #f7fbfd; background: radial-gradient(ellipse at 78% 42%, rgba(15, 118, 110, .24), transparent 38%), linear-gradient(135deg, #142b43 0%, #173d50 58%, #115e59 100%); }
+.sims-home .hero-orb { background: #5eead4; }
+.sims-home .sims-hero :is(h1, h2, h3, h4) { color: #f7fbfd !important; }
+.sims-home .sims-pill { color: #c8f3e9; border-color: rgba(167, 243, 224, .38); background: rgba(15, 118, 110, .25); }
+.sims-home .sims-pill-dot, .sims-home .sims-pill-dot::after { background: #5eead4; }
+.sims-home .sims-hero h1 { color: #f7fbfd !important; }
+.sims-home .sims-hero h1 span { color: #70e0ce; background: none; -webkit-text-fill-color: #70e0ce; }
+.sims-home .sims-hero-description,
+.sims-home .sims-hero :is(p, .section-description) { color: #d3e2e8 !important; }
+.sims-home .sims-hero-search { border-color: rgba(218, 236, 240, .36); background: #ffffff; box-shadow: 0 14px 36px rgba(8, 27, 43, .22); }
+.sims-home .sims-hero-search input { color: #142b43; }
+.sims-home .sims-hero-search input::placeholder { color: #8295a8; }
+.sims-home .sims-hero-search > button,
+.sims-home .sims-primary-button,
+.sims-home .sims-navbar .sims-login-button { color: #ffffff; background: linear-gradient(135deg, #0f766e, #0b6861); box-shadow: 0 9px 25px rgba(15, 118, 110, .22); }
+.sims-home .sims-hero-search > button:hover,
+.sims-home .sims-primary-button:hover,
+.sims-home .sims-navbar .sims-login-button:hover { color: #ffffff; background: linear-gradient(135deg, #0d8379, #0f766e); }
+.sims-home .sims-outline-button { color: #f3fbfc; border-color: rgba(218, 236, 240, .50); background: rgba(255, 255, 255, .06); }
+.sims-home .sims-outline-button:hover { color: #ffffff; border-color: #70e0ce; background: rgba(15, 118, 110, .24); }
+.sims-home .sims-hero-points { color: #c3d5de; }
+.sims-home .sims-image-frame { border-color: rgba(218, 236, 240, .32); background: #17374b; box-shadow: 0 30px 75px rgba(8, 27, 43, .30); }
+.sims-home .sims-image-overlay { background: linear-gradient(180deg, transparent 45%, rgba(8, 27, 43, .72)); }
+.sims-home .sims-campus-caption,
+.sims-home .hero-status-card,
+.sims-home .student-floating-card { border-color: rgba(218, 236, 240, .48); color: #142b43; background: rgba(255, 255, 255, .96); box-shadow: 0 15px 38px rgba(8, 27, 43, .18); }
+.sims-home .sims-campus-caption :is(strong, span),
+.sims-home .hero-status-card :is(strong, small),
+.sims-home .student-floating-card :is(strong, small) { color: #24465b; }
+.sims-home .home-proof-strip { border-block-color: #e1e9ee; background: #ffffff; }
+.sims-home .home-proof-icon { color: #0f766e; }
+.sims-home .home-proof-kicker { color: #0f766e; }
+.sims-home .home-proof-intro strong, .sims-home .home-proof-item strong { color: #142b43; }
+.sims-home .home-proof-item div span { color: #657b91; }
+.sims-home .sims-overview,
+.sims-home .sims-introduction,
+.sims-home .sims-section { color: #142b43; background: #f7f9fb; }
+.sims-home .sims-introduction,
+.sims-home .academic-section,
+.sims-home .modules-section { background: #ffffff; }
+.sims-home .roles-section { background: #f7f9fb; }
+.sims-home .section-eyebrow,
+.sims-home .section-eyebrow-number,
+.sims-home .section-kicker { color: #0f766e; }
+.sims-home .sims-section :is(h1, h2, h3, h4, .section-title),
+.sims-home .sims-overview :is(h1, h2, h3, h4, .section-title),
+.sims-home .sims-introduction :is(h1, h2, h3, h4, .section-title) { color: #142b43 !important; }
+.sims-home .sims-section :is(p, .section-description),
+.sims-home .sims-overview :is(p, .section-description),
+.sims-home .sims-introduction :is(p, .section-description) { color: #657b91 !important; }
+.sims-home :is(.feature-card, .module-card, .role-card, .academic-item, .overview-card, .security-box, .final-cta-card) {
+  border-color: #dbe5ec !important;
+  color: #24465b !important;
+  background: #ffffff !important;
+  box-shadow: 0 12px 30px rgba(20, 43, 67, .07), inset 0 1px rgba(255, 255, 255, .9) !important;
+}
+.sims-home :is(.feature-card, .module-card, .role-card, .academic-item, .overview-card, .security-box, .final-cta-card):hover {
+  border-color: rgba(15, 118, 110, .38) !important;
+  background: #fbfefd !important;
+  box-shadow: 0 18px 38px rgba(20, 43, 67, .11), inset 0 1px #ffffff !important;
+}
+.sims-home :is(.feature-card, .module-card, .role-card, .academic-item, .overview-card, .security-box, .final-cta-card) :is(h3, strong, .stat-value) { color: #142b43 !important; }
+.sims-home :is(.feature-card, .module-card, .role-card, .academic-item, .overview-card, .security-box, .final-cta-card) p,
+.sims-home .overview-card :is(span, small),
+.sims-home .security-box span { color: #657b91 !important; }
+.sims-home :is(.feature-icon, .module-icon, .role-icon, .academic-number, .stat-icon, .security-icon) {
+  color: #0f766e !important;
+  border-color: rgba(15, 118, 110, .18) !important;
+  background: #ecfdf5 !important;
+}
+.sims-home .feature-index, .sims-home .module-category, .sims-home .smart-card-category { color: #0f766e; }
+.sims-home .feature-card::after, .sims-home .module-card::after, .sims-home .role-card::after { background: linear-gradient(90deg, #0f766e, #38b2a3) !important; }
+.sims-home .academic-path, .sims-home .card-action { color: #0f766e; }
+.sims-home .academic-line { background: rgba(15, 118, 110, .26); }
+.sims-home .sims-final-cta { background: radial-gradient(ellipse at 50% 50%, rgba(15, 118, 110, .10), transparent 62%), #f2f8fb; }
+.sims-home .final-cta-card { border-color: rgba(15, 118, 110, .18) !important; }
+.sims-home .final-cta-content :is(h1, h2, h3, h4) { color: #142b43 !important; }
+.sims-home .final-cta-content :is(p, .section-description) { color: #657b91 !important; }
+.sims-home .dark-button,
+.sims-home .cta-login-button { color: #ffffff; background: linear-gradient(135deg, #142b43, #24465b); }
+.sims-home .dark-button:hover,
+.sims-home .cta-login-button:hover { color: #ffffff; background: linear-gradient(135deg, #0f766e, #115e59); }
+.sims-home .cta-secondary-button { color: #0f766e; border-color: rgba(15, 118, 110, .28); background: #ffffff; }
+.sims-home .cta-secondary-button:hover { color: #115e59; border-color: #0f766e; background: #ecfdf5; }
+.sims-home .sims-footer {
+  color: #d5e2e8 !important;
+  border-top-color: rgba(218, 236, 240, .16) !important;
+  background: linear-gradient(145deg, #142b43 0%, #173d50 58%, #115e59 100%) !important;
+}
+.sims-home .sims-footer :is(p, .footer-brand-text small, .footer-bottom, .footer-tags) { color: #c3d5de !important; }
+.sims-home .footer-glow { background: radial-gradient(circle, rgba(94, 234, 212, .14), transparent 72%) !important; }
+.sims-home .footer-top, .sims-home .footer-bottom { border-color: rgba(218, 236, 240, .16) !important; }
+.sims-home .footer-logo { color: #ffffff; border-color: rgba(255, 255, 255, .35); background: linear-gradient(135deg, #0f766e, #115e59); box-shadow: 0 12px 28px rgba(8, 27, 43, .20); }
+.sims-home .footer-brand-text strong, .sims-home .footer-column h4 { color: #ffffff !important; }
+.sims-home .footer-brand-text span { color: #70e0ce !important; }
+.sims-home .footer-newsletter label { color: #e5f0f3 !important; }
+.sims-home .newsletter-field { border-color: rgba(218, 236, 240, .24) !important; background: rgba(8, 27, 43, .25) !important; }
+.sims-home .newsletter-field:focus-within { border-color: rgba(112, 224, 206, .72) !important; box-shadow: 0 0 0 3px rgba(112, 224, 206, .12) !important; }
+.sims-home .newsletter-field input { color: #ffffff !important; }
+.sims-home .newsletter-field input::placeholder { color: #c3d5de !important; }
+.sims-home .newsletter-field button,
+.sims-home .footer-socials button:hover { color: #ffffff !important; border-color: #0f766e !important; background: linear-gradient(135deg, #0f766e, #0b6861) !important; }
+.sims-home .footer-column button, .sims-home .footer-contact span { color: #d5e2e8 !important; }
+.sims-home .footer-column button:hover, .sims-home .footer-contact span:hover { color: #70e0ce !important; }
+.sims-home .footer-socials button { color: #e5f0f3 !important; border-color: rgba(218, 236, 240, .24) !important; background: rgba(8, 27, 43, .22) !important; }
+.sims-home .sims-scroll-progress { background: linear-gradient(90deg, #0f766e, #38b2a3); box-shadow: 0 0 12px rgba(15, 118, 110, .35); }
+.sims-home .sims-back-to-top { color: #ffffff; border-color: #0f766e; background: linear-gradient(135deg, #0f766e, #115e59); }
+.sims-home :is(button, a, input):focus-visible { outline-color: rgba(15, 118, 110, .55); }
+/* Centered navigation menus with soft, professional color surfaces. */
+.sims-home .sims-category-strip {
+  border-top-color: #dce8eb;
+  border-bottom: 1px solid #dce8eb;
+  background: #eef5f6;
+}
+.sims-home .sims-category-inner {
+  justify-content: center;
+  gap: 10px;
+}
+.sims-home .category-strip-label,
+.sims-home .category-strip-note { display: none; }
+.sims-home .sims-category-inner .sims-nav {
+  flex: 0 1 auto;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+.sims-home .sims-category-inner .sims-nav button {
+  min-height: 36px;
+  padding: 0 18px;
+  border: 1px solid #dce8eb;
+  border-radius: 9px;
+  color: #24465b;
+  background: #ffffff;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(20, 43, 67, .04);
+}
+.sims-home .sims-category-inner .sims-nav button:hover {
+  border-color: rgba(15, 118, 110, .26);
+  color: #0f766e;
+  background: #e6f5f1;
+}
+.sims-home .sims-category-inner .sims-nav button.is-active {
+  border-color: #0f766e;
+  border-bottom: 1px solid #0f766e;
+  color: #ffffff;
+  background: #0f766e;
+  box-shadow: 0 4px 10px rgba(15, 118, 110, .17);
+}
+.sims-home .sims-category-inner .sims-nav button.is-active::after { display: none; }
+.sims-home .mobile-panel-nav { align-items: stretch; }
+.sims-home .mobile-panel-nav button {
+  justify-content: center;
+  border-color: #e0eaef;
+  color: #24465b;
+  background: #f2f8fb;
+  text-align: center;
+}
+.sims-home .mobile-panel-nav button:hover,
+.sims-home .mobile-panel-nav button.is-active {
+  border-color: rgba(15, 118, 110, .25);
+  color: #0f766e;
+  background: #e6f5f1;
+}
+/* Keep homepage navigation visible while scrolling between menu sections. */
+.sims-home {
+  padding-top: 150px;
+}
+.sims-home .sims-navbar {
+  position: fixed;
+  inset: 0 0 auto;
+  width: 100%;
+}
+@media (max-width: 850px) {
+  .sims-home { padding-top: 106px; }
+}
+
+
+/* Official university links: compact glass tiles with clear brand-color feedback. */
+.sims-home .footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.sims-home .footer-social-link {
+  --social-brand: #0f766e;
+  --social-glow: rgba(15, 118, 110, .28);
+  display: inline-grid;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(218, 236, 240, .22);
+  border-radius: 13px;
+  color: #e5f0f3;
+  background: linear-gradient(145deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .035));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
+  text-decoration: none;
+  transition: transform 180ms ease, color 180ms ease, border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+.sims-home .footer-social-icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+.sims-home .footer-social-link--website { --social-brand: #0f766e; --social-glow: rgba(15, 118, 110, .3); }
+.sims-home .footer-social-link--facebook { --social-brand: #1877f2; --social-glow: rgba(24, 119, 242, .32); }
+.sims-home .footer-social-link--x { --social-brand: #111827; --social-glow: rgba(5, 10, 20, .34); }
+.sims-home .footer-social-link--linkedin { --social-brand: #0a66c2; --social-glow: rgba(10, 102, 194, .32); }
+.sims-home .footer-social-link--youtube { --social-brand: #e62117; --social-glow: rgba(230, 33, 23, .3); }
+.sims-home .footer-social-link--telegram { --social-brand: #229ed9; --social-glow: rgba(34, 158, 217, .32); }
+.sims-home .footer-social-link--email { --social-brand: #b7791f; --social-glow: rgba(183, 121, 31, .3); }
+.sims-home .footer-social-link:hover {
+  transform: translateY(-3px);
+  border-color: var(--social-brand);
+  color: #ffffff;
+  background: var(--social-brand);
+  box-shadow: 0 10px 24px var(--social-glow), inset 0 1px 0 rgba(255, 255, 255, .2);
+}
+.sims-home .footer-social-link:active {
+  transform: translateY(-1px) scale(.98);
+}
+.sims-home .footer-social-link:focus-visible {
+  outline: 3px solid rgba(112, 224, 206, .85);
+  outline-offset: 3px;
+}
+@media (max-width: 850px) {
+  .sims-home .footer-socials { gap: 8px; }
+  .sims-home .footer-social-link { width: 40px; height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sims-home .footer-social-link { transition: none; }
+}
+
+
+/* Full-bleed Mekdela Amba University cover with a calm, accessible crossfade. */
+.sims-home .sims-hero {
+  min-height: max(680px, calc(100svh - var(--nav-height)));
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+  background: #102b36;
+}
+.sims-home .sims-hero-cover,
+.sims-home .sims-hero-cover-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sims-home .sims-hero-cover { z-index: -2; overflow: hidden; }
+.sims-home .sims-hero-cover-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 48%;
+  opacity: 0;
+  transform: scale(1.045);
+  transition: opacity 1.35s ease-in-out, transform 7s ease-out;
+}
+.sims-home .sims-hero-cover-image.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+.sims-home .sims-hero-cover-shade {
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(8, 23, 31, .88) 0%, rgba(8, 23, 31, .74) 38%, rgba(8, 23, 31, .34) 72%, rgba(8, 23, 31, .16) 100%), linear-gradient(0deg, rgba(8, 23, 31, .38), transparent 48%);
+}
+.sims-home .sims-hero-grid {
+  grid-template-columns: minmax(0, 780px);
+  padding-block: clamp(88px, 13vh, 150px);
+}
+.sims-home .sims-hero-visual,
+.sims-home .sims-hero .hero-grid-lines,
+.sims-home .sims-hero .hero-orb { display: none !important; }
+.sims-home .sims-hero-content { max-width: 780px; }
+.sims-home .sims-hero .sims-pill {
+  color: #f4f8f6;
+  border-color: rgba(255, 255, 255, .32);
+  background: rgba(8, 23, 31, .34);
+  backdrop-filter: blur(10px);
+}
+.sims-home .sims-hero h1 { color: #fff !important; text-shadow: 0 3px 28px rgba(0, 0, 0, .22); }
+.sims-home .sims-hero h1 span { color: #c9e4d5 !important; -webkit-text-fill-color: #c9e4d5 !important; }
+.sims-home .sims-hero-description { max-width: 670px; color: rgba(255, 255, 255, .9) !important; }
+@media (max-width: 680px) {
+  .sims-home .sims-hero { min-height: max(640px, calc(100svh - var(--nav-height))); }
+  .sims-home .sims-hero-grid { padding-block: 92px 104px; }
+  .sims-home .sims-hero-cover-image { object-position: 56% center; }
+  .sims-home .sims-hero-cover-shade { background: linear-gradient(90deg, rgba(8, 23, 31, .82), rgba(8, 23, 31, .55)), linear-gradient(0deg, rgba(8, 23, 31, .42), transparent 62%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sims-home .sims-hero-cover-image { transition: none; transform: none; }
+}
+
+
+/* Faster horizontal push for the complete university photo sequence. */
+.sims-home .sims-hero-cover-image {
+  z-index: 0;
+  opacity: 1;
+  transform: translateX(100%);
+  transition: transform 620ms cubic-bezier(.22,.78,.22,1);
+  will-change: transform;
+}
+.sims-home .sims-hero-cover-image.is-active {
+  z-index: 2;
+  opacity: 1;
+  transform: translateX(0);
+}
+.sims-home .sims-hero-cover-image.is-before {
+  z-index: 1;
+  opacity: 1;
+  transform: translateX(-100%);
+}
+.sims-home .sims-hero-cover-image.is-low-resolution {
+  object-fit: contain;
+  object-position: center;
+  background: #263b36;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sims-home .sims-hero-cover-image { transition: none; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sims-home .sims-hero-cover-image:not(.is-active) { opacity: 0; transform: none; }
+  .sims-home .sims-hero-cover-image.is-active { opacity: 1; transform: none; }
+}
+
+
+/* Keep a campus-photo ribbon visible after anchor navigation leaves the hero. */
+.sims-home .sims-persistent-campus {
+  position: fixed;
+  z-index: 9998;
+  top: calc(var(--nav-height) + 42px);
+  left: 0;
+  right: 0;
+  height: clamp(84px, 12vh, 132px);
+  overflow: hidden;
+  color: #fff;
+  background: #142b35;
+  opacity: 0;
+  transform: translateY(-12px);
+  transition: opacity 240ms ease, transform 240ms ease;
+  pointer-events: none;
+}
+.sims-home.has-scrolled .sims-persistent-campus {
+  opacity: 1;
+  transform: translateY(0);
+}
+.sims-home .sims-persistent-campus-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+  opacity: 1;
+  transform: translateX(100%);
+  transition: transform 620ms cubic-bezier(.22,.78,.22,1);
+}
+.sims-home .sims-persistent-campus-image.is-active { z-index: 2; transform: translateX(0); }
+.sims-home .sims-persistent-campus-image.is-before { z-index: 1; transform: translateX(-100%); }
+.sims-home .sims-persistent-campus-image.is-low-resolution { object-fit: contain; background: #263b36; }
+.sims-home .sims-persistent-campus::after {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  content: "";
+  background: linear-gradient(90deg, rgba(8,23,31,.38), transparent 60%, rgba(8,23,31,.2));
+}
+.sims-home .sims-persistent-campus > span {
+  position: absolute;
+  z-index: 4;
+  right: max(18px, calc((100vw - var(--container))/2));
+  bottom: 12px;
+  padding: 5px 10px;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(8,23,31,.55);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  backdrop-filter: blur(8px);
+}
+.sims-home main > section:not(#home) {
+  scroll-margin-top: calc(var(--nav-height) + 42px + clamp(84px, 12vh, 132px) + 18px);
+}
+@media (max-width: 680px) {
+  .sims-home .sims-persistent-campus { top: calc(var(--nav-height) + 40px); height: 92px; }
+  .sims-home main > section:not(#home) { scroll-margin-top: calc(var(--nav-height) + 40px + 92px + 14px); }
+  .sims-home .sims-persistent-campus > span { right: 12px; bottom: 8px; font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sims-home .sims-persistent-campus,
+  .sims-home .sims-persistent-campus-image { transition: none; }
+}
+
+
+/* Homepage navigation: right-aligned, unified light-blue menu surface. */
+.sims-home .sims-category-strip {
+  border-top-color: #d6e7fb;
+  border-bottom-color: #d6e7fb;
+  background: #e9f3ff;
+}
+.sims-home .sims-category-inner {
+  min-height: 52px;
+  justify-content: flex-end;
+  gap: 0;
+}
+.sims-home .sims-category-inner .sims-nav {
+  flex: 0 1 auto;
+  justify-content: flex-end;
+  align-items: center;
+  align-self: center;
+  gap: 3px;
+  margin-left: auto;
+  padding: 4px;
+  border: 1px solid #d1e3f8;
+  border-radius: 13px;
+  background: #dcecff;
+  box-shadow: inset 0 1px rgba(255,255,255,.8), 0 2px 7px rgba(38,82,135,.05);
+}
+.sims-home .sims-category-inner .sims-nav button {
+  min-height: 36px;
+  padding: 0 17px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: #294b70;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+.sims-home .sims-category-inner .sims-nav button:hover {
+  border-color: #c3dcf8;
+  color: #174c87;
+  background: #cce3ff;
+}
+.sims-home .sims-category-inner .sims-nav button.is-active {
+  border-color: #a9cef5;
+  color: #123f75;
+  background: #b9d9fb;
+  box-shadow: inset 0 1px rgba(255,255,255,.56);
+}
+.sims-home .sims-category-inner .sims-nav button:focus-visible,
+.sims-home .mobile-panel-nav button:focus-visible {
+  outline: 3px solid #397ec1;
+  outline-offset: 2px;
+}
+.sims-home .mobile-panel-nav {
+  align-items: stretch;
+  gap: 3px;
+  margin-top: 12px;
+  padding: 6px;
+  border: 1px solid #d1e3f8;
+  border-radius: 16px;
+  background: #e6f2ff;
+  box-shadow: inset 0 1px rgba(255,255,255,.85);
+}
+.sims-home .mobile-panel-nav button {
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: #294b70;
+  background: transparent;
+  text-align: left;
+}
+.sims-home .mobile-panel-nav button:hover {
+  border-color: #c6def8;
+  color: #174c87;
+  background: #d5e9ff;
+}
+.sims-home .mobile-panel-nav button.is-active {
+  border-color: #b4d3f4;
+  color: #123f75;
+  background: #c8e0fb;
+}
+.sims-home .mobile-panel-nav .mobile-nav-number {
+  color: #4c7199;
+  font-variant-numeric: tabular-nums;
+}
+.sims-home .mobile-panel-nav button i { color: #4278ae; }
+@media (max-width: 1100px) and (min-width: 851px) {
+  .sims-home .sims-category-inner .sims-nav button { padding-inline: 12px; font-size: 10px; }
+}
+@media (max-width: 850px) {
+  .sims-home .sims-mobile-panel { background: #e9f3ff; }
+  .sims-home .mobile-panel-nav { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sims-home .sims-category-inner .sims-nav button,
+  .sims-home .mobile-panel-nav button { transition: none; }
+}

@@ -1,0 +1,110 @@
+/* Reports use inline styles for their light palette; these scoped rules deliberately override them in dark mode. */
+:root[data-theme="dark"] .sims-content .reports-page,
+:root[data-theme="dark"] .sims-content .reports-page * {
+  color-scheme: dark;
+}
+
+:root[data-theme="dark"] .sims-content .reports-page {
+  color: #e5e7eb !important;
+  background: #0b1120 !important;
+}
+
+:root[data-theme="dark"] .sims-content .reports-page :is(.reports-filterbar, .reports-panel, .reports-stat-card, .reports-loading-card) {
+  color: #e5e7eb !important;
+  background: #111827 !important;
+  border-color: #263244 !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .22) !important;
+}
+
+:root[data-theme="dark"] .sims-content .reports-page :is(h1, h2, h3, p, label, strong, span, div, td, th, caption) {
+  color: #e5e7eb;
+}
+
+:root[data-theme="dark"] .sims-content .reports-page :is(.reports-muted, .reports-filter-hint, .reports-filter-note, .reports-subtitle, .reports-section-subtitle, .reports-meta, .reports-label-muted, .reports-footer) {
+  color: #a3afc2 !important;
+}
+
+:root[data-theme="dark"] .sims-content .reports-page :is(input, select, textarea) {
+  color: #e5e7eb !important;
+  background: #0b1120 !important;
+  border-color: #374151 !important;
+}
+
+:root[data-theme="dark"] .sims-content .reports-page :is(input, textarea)::placeholder {
+  color: #8190a5 !important;
+}
+
+:root[data-theme="dark"] .sims-content .reports-page :is(button, .reports-secondary-button) {
+  color: #e5e7eb !important;
+  background: #172033 !important;
+  border-color: #374151 !important;
+}
+
+:root[data-theme="dark"] .sims-content .reports-page :is(.reports-primary-button) {
+  color: #ffffff !important;
+  background: #3156c9 !important;
+  border-color: #3156c9 !important;
+}
+
+:root[data-theme="dark"] .sims-content .reports-page :is(.reports-bar-track, .reports-empty-surface, .reports-status-card, .reports-table-head, .reports-grade-icon, .reports-muted-pill) {
+  color: #cbd5e1 !important;
+  background: #172033 !important;
+  border-color: #263244 !important;
+}
+
+:root[data-theme="dark"] .sims-content .reports-page :is(table, thead, tbody, tr, th, td) {
+  color: #e5e7eb !important;
+  background-color: transparent;
+  border-color: #263244 !important;
+}
+
+:root[data-theme="dark"] .sims-content .reports-page th {
+  background-color: #172033 !important;
+}
+
+:root[data-theme="dark"] .sims-content .reports-page .reports-grade-badge {
+  color: #bfdbfe !important;
+  background: #172b4d !important;
+}
+
+:root[data-theme="dark"] .sims-content .reports-page .reports-success-value {
+  color: #86efac !important;
+}
+
+:root[data-theme="dark"] .sims-content .reports-page .reports-accent-text {
+  color: #93c5fd !important;
+}
+
+:root[data-theme="dark"] .sims-content .reports-page .reports-alert {
+  color: #fecaca !important;
+  background: #3b1720 !important;
+  border-color: #7f1d1d !important;
+}
+
+@media (max-width: 700px) {
+  .reports-page {
+    padding: 16px !important;
+  }
+}
+
+/* Inline styles in the report module need explicit theme overrides. */
+:root[data-theme="dark"] .sims-content .reports-page [style*="background"] {
+  background-color: #111827 !important;
+}
+:root[data-theme="dark"] .sims-content .reports-page [style*="color"] {
+  color: #e5e7eb !important;
+}
+:root[data-theme="dark"] .sims-content .reports-page [style*="border"] {
+  border-color: #263244 !important;
+}
+:root[data-theme="dark"] .sims-content .reports-page [style*="box-shadow"] {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .22) !important;
+}
+:root[data-theme="dark"] .sims-content .reports-page [style*="width:"][style*="%"] {
+  background-color: #4f7df3 !important;
+}
+:root[data-theme="dark"] .sims-content .reports-page button[style*="background: rgb(37, 99, 235)"],
+:root[data-theme="dark"] .sims-content .reports-page button[style*="background: #2563eb"] {
+  background: #3156c9 !important;
+  color: #ffffff !important;
+}

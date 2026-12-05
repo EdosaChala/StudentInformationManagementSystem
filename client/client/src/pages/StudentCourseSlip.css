@@ -1,0 +1,298 @@
+.student-slip-page {
+  padding: 24px;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.student-slip-header {
+  margin-bottom: 20px;
+}
+
+.student-slip-header h1 {
+  margin: 0;
+}
+
+.student-slip-header p {
+  color: #66707a;
+}
+
+.student-slip-layout {
+  display: grid;
+  grid-template-columns:
+    270px
+    minmax(700px, 1fr);
+
+  gap: 20px;
+}
+
+.student-slip-history {
+  background: #fff;
+  border: 1px solid #e4e7eb;
+  border-radius: 12px;
+  padding: 15px;
+  height: fit-content;
+}
+
+.student-slip-history h2 {
+  font-size: 17px;
+  margin:
+    3px 0 14px;
+}
+
+.slip-history-item {
+  width: 100%;
+  border: 1px solid #e3e6ea;
+  background: #fff;
+  border-radius: 9px;
+  padding: 12px;
+  margin-bottom: 8px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.slip-history-item.active {
+  border-color: #1f6feb;
+  background: #f2f7ff;
+}
+
+.slip-history-item strong,
+.slip-history-item span,
+.slip-history-item small {
+  display: block;
+}
+
+.slip-history-item span {
+  margin-top: 4px;
+  color: #626b75;
+  font-size: 12px;
+}
+
+.slip-history-item small {
+  margin-top: 6px;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.student-slip-document {
+  min-width: 0;
+}
+
+.slip-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.primary-slip-button,
+.secondary-slip-button {
+  border: 0;
+  min-height: 40px;
+  padding: 0 15px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary-slip-button {
+  background: #1f6feb;
+  color: #fff;
+}
+
+.secondary-slip-button {
+  background: #eceff2;
+  color: #222;
+}
+
+.primary-slip-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.printable-slip {
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 38px;
+  box-shadow:
+    0 4px 18px
+    rgba(0, 0, 0, 0.06);
+}
+
+.university-header {
+  text-align: center;
+  border-bottom: 2px solid #202020;
+  padding-bottom: 18px;
+}
+
+.university-header h2 {
+  margin: 0;
+  font-size: 23px;
+}
+
+.university-header p {
+  margin:
+    6px 0;
+  color: #555;
+}
+
+.university-header h1 {
+  margin:
+    15px 0 0;
+  font-size: 19px;
+}
+
+.student-info-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(2, 1fr);
+
+  gap: 10px 20px;
+
+  margin:
+    22px 0;
+}
+
+.info-field {
+  display: flex;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.info-field span {
+  font-weight: 700;
+}
+
+.student-slip-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.student-slip-table th,
+.student-slip-table td {
+  border: 1px solid #cfd4da;
+  padding: 7px 5px;
+  vertical-align: middle;
+}
+
+.student-slip-table th {
+  background: #f0f2f4;
+  font-weight: 700;
+}
+
+.student-slip-table tfoot td {
+  background: #f0f2f4;
+  font-weight: 700;
+}
+
+.signature-grid {
+  display: grid;
+  grid-template-columns:
+    1fr 1fr;
+
+  gap: 50px;
+
+  margin-top: 55px;
+
+  font-size: 13px;
+}
+
+.signature-grid strong {
+  display: block;
+  margin-bottom: 25px;
+}
+
+.document-footer {
+  margin-top: 50px;
+  text-align: center;
+  color: #7b8289;
+  font-size: 10px;
+}
+
+.student-slip-empty,
+.student-slip-loading {
+  background: #fff;
+  border: 1px solid #e4e7eb;
+  border-radius: 12px;
+  padding: 55px 20px;
+  text-align: center;
+}
+
+.student-slip-empty p {
+  color: #66707a;
+}
+
+.student-slip-alert {
+  padding: 12px 15px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+}
+
+.student-slip-alert.error {
+  background: #fde8e8;
+  color: #8d2323;
+}
+
+@media (max-width: 1100px) {
+  .student-slip-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 800px) {
+  .printable-slip {
+    padding: 16px;
+    overflow-x: auto;
+  }
+
+  .student-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .signature-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+}
+
+/* =========================================================
+   PRINT
+========================================================= */
+
+@media print {
+  body {
+    background: #fff !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .student-slip-page {
+    padding: 0;
+    max-width: none;
+  }
+
+  .student-slip-layout {
+    display: block;
+  }
+
+  .student-slip-document {
+    width: 100%;
+  }
+
+  .printable-slip {
+    border: 0;
+    box-shadow: none;
+    padding: 10px;
+  }
+
+  .student-slip-table {
+    font-size: 9px;
+  }
+
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+}
