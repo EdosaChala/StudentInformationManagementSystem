@@ -18,11 +18,11 @@ The Student Information Management System (SIMS) is a web-based application desi
 
 ## Technologies
 
-Frontend:  React.js
-Backend:    Node.js and Express.js
-Database:   PostgreSQL
-Authentication:  JSON Web Token (JWT)
-Version Control:  Git and GitHub
+- Frontend: React.js
+- Backend:    Node.js and Express.js
+- Database:   PostgreSQL
+- Authentication:  JSON Web Token (JWT)
+- Version Control:  Git and GitHub
 
 ## Main System Components
 
