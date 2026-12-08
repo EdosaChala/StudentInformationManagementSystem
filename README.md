@@ -8,9 +8,9 @@
 
 | No. | Name | Student ID |
 |---|---|---|
-| 1 | Edosa Chala | 1400609 |
-| 2 | Elias Derso | 1400626 |
-| 3 | Endalelign Zenebe | 1400655 |
+| 1 | Edosa Chala  | 1400609 |
+| 2 | Elias Derso  | 1400626 |
+| 3 | Endalelign Zenebe  | 1400655 |
 
 ## Project Description
 
