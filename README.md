@@ -273,10 +273,30 @@ The team follows a collaborative development workflow:
 6. Create pull requests for review.
 7. Merge approved changes into the main branch.
 
-## Assignment Topic
+## API Security and Error Handling
 
-**API Design and Integration: REST, GraphQL and gRPC**
+Security and error handling are important aspects of API design and integration in the Student Information Management System.
 
-**Group:** 5
+### API Security
+The system considers the following security measures:
 
-**Project:** Student Information Management System (SIMS)
+- **JWT Authentication:** Used to verify authenticated users.
+- **Role-Based Access Control:** Restricts access according to user responsibilities.
+- **Input Validation:** Helps prevent invalid data from being submitted.
+- **Environment Variables:** Protect sensitive configuration information, such as database credentials and secret keys.
+
+### Error Handling
+
+The system uses appropriate HTTP status codes to communicate API request results.
+
+| Status Code | Description |
+|---|---|
+| 200 | Request completed successfully |
+| 201 | Resource created successfully |
+| 400 | Invalid request |
+| 401 | Authentication required |
+| 403 | Access forbidden |
+| 404 | Resource not found |
+| 500 | Internal server error |
+
+These practices help improve API reliability, security, and maintainability.
